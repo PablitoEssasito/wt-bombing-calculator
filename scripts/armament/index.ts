@@ -101,8 +101,11 @@ async function loadUnit(unitId: string): Promise<UnitFiles | null> {
   const presets: Record<string, Record<string, unknown>> = {};
   await Promise.all(
     list.map(async (entry) => {
-      const body = await getJson(presetPath(entry.blk));
-      if (body) presets[String(entry.name)] = body;
+      const file = presetPath(entry.blk);
+      const body = await getJson(file);
+      // A preset left unread would drop that loadout from the aircraft unnoticed.
+      if (!body) throw new Error(`${unitId}: preset ${entry.name} could not be fetched: ${RAW}/${file}`);
+      presets[String(entry.name)] = body;
     }),
   );
 

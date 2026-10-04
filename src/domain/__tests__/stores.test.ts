@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { categoryOf } from "../../../scripts/armament/stores";
+import { categoryOf, storePath } from "../../../scripts/armament/stores";
 
 const none = new Set<string>();
+
+describe("storePath", () => {
+  it("rewrites a game-data reference into the datamine's own path", () => {
+    expect(storePath("gameData/Weapons/rocketGuns/us_aim9m.blk")).toBe("weapons/rocketguns/us_aim9m.blkx");
+  });
+
+  it("finds the file when the reference leaves the extension off", () => {
+    // The Lancasters of patch 2.59.0.46 name their M.C. 1000 lb bomb this way.
+    expect(storePath("gameData/Weapons/BombGuns/uk_1000lbs_mc_mk1_mk2_bomb")).toBe(
+      "weapons/bombguns/uk_1000lbs_mc_mk1_mk2_bomb.blkx",
+    );
+  });
+});
 
 describe("categoryOf a missile", () => {
   it("follows the trigger the aircraft mount it with, the way the game's tooltip does", () => {

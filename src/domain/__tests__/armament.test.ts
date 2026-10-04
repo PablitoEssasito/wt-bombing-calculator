@@ -198,4 +198,10 @@ describe("presetPath", () => {
       "flightmodels/weaponpresets/a-20g_default.blkx",
     );
   });
+
+  it("finds the file when the reference leaves the extension off", () => {
+    expect(presetPath("gameData/FlightModels/weaponPresets/A-20G_default")).toBe(
+      "flightmodels/weaponpresets/a-20g_default.blkx",
+    );
+  });
 });

@@ -234,7 +234,10 @@ export function parseArmament(fm: Blk, presetFiles: Map<string, Blk>): Armament 
   };
 }
 
-/** Where a preset's own file lives, from the reference inside the flight model. */
+/**
+ * Where a preset's own file lives, from the reference inside the flight model —
+ * with or without the extension, which some references leave off.
+ */
 export function presetPath(blkReference: string): string {
-  return blkReference.replace(/^gameData\//i, "").toLowerCase().replace(/\.blk$/i, ".blkx");
+  return blkReference.replace(/^gameData\//i, "").toLowerCase().replace(/(\.blkx?)?$/i, ".blkx");
 }

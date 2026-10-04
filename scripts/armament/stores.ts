@@ -140,9 +140,12 @@ async function weaponNames(
 export const storeFile = (blkReference: string) =>
   blkReference.split("/").pop()!.replace(/\.blkx?$/i, "").toLowerCase();
 
-/** `gameData/Weapons/rocketGuns/us_aim9m.blk` is served as `weapons/rocketguns/us_aim9m.blkx`. */
+/**
+ * `gameData/Weapons/rocketGuns/us_aim9m.blk` is served as `weapons/rocketguns/us_aim9m.blkx`.
+ * Some references leave the extension off; the file is served with it all the same.
+ */
 export const storePath = (blkReference: string) =>
-  blkReference.replace(/^gameData\//i, "").toLowerCase().replace(/\.blkx?$/i, ".blkx");
+  blkReference.replace(/^gameData\//i, "").toLowerCase().replace(/(\.blkx?)?$/i, ".blkx");
 
 /**
  * Sorts a store into the group the loadout menu would file it under.
@@ -721,14 +724,15 @@ async function main() {
       bodies.set(file, JSON.parse(await readFile(cachePath, "utf8")) as Record<string, unknown>);
       return;
     }
-    const response = await fetch(`${RAW}/${storePath(reference)}`);
-    if (!response.ok) return void missing.push(file);
+    const url = `${RAW}/${storePath(reference)}`;
+    const response = await fetch(url);
+    if (!response.ok) return void missing.push(`${url} (HTTP ${response.status})`);
     try {
       const body = (await response.json()) as Record<string, unknown>;
       await writeFile(cachePath, JSON.stringify(body), "utf8");
       bodies.set(file, body);
     } catch {
-      missing.push(file);
+      missing.push(`${url} (not JSON)`);
     }
   }
 
@@ -751,6 +755,11 @@ async function main() {
         queue.push([innerFile, inner.blk]);
       }
     }
+  }
+  // A store left unread drops out of the catalogue, and every sheet plan
+  // hanging it with it — which surfaced only as a failing test three steps on.
+  if (missing.length > 0) {
+    throw new Error(`${missing.length} store file(s) could not be fetched:\n  ${missing.join("\n  ")}`);
   }
 
   const names = await weaponNames(useCache);
@@ -897,9 +906,6 @@ async function main() {
       `warn  ${noMass.length} store(s) state no mass anywhere: ` +
         noMass.slice(0, 8).map((s) => s.file).join(", "),
     );
-  }
-  if (missing.length > 0) {
-    console.log(`warn  ${missing.length} store file(s) could not be fetched: ${missing.slice(0, 6).join(", ")}`);
   }
 }
 
