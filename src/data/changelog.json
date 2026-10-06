@@ -1,5 +1,67 @@
 [
  {
+  "date": "2026-10-06",
+  "gameVersion": "2.59.0.51",
+  "aircraft": {
+   "added": [],
+   "removed": [],
+   "br": [],
+   "loadouts": [
+    {
+     "id": "britain-jaguar-gr-1",
+     "name": "Jaguar GR.1",
+     "nation": "britain"
+    },
+    {
+     "id": "britain-jaguar-gr-1a",
+     "name": "Jaguar GR.1A",
+     "nation": "britain"
+    }
+   ]
+  },
+  "bombs": {
+   "added": [
+    {
+     "id": "h-e-m-c-mk-1-no-118",
+     "name": "H.E. M.C. Mk.1 No.118"
+    },
+    {
+     "id": "mk-m2-540-lb",
+     "name": "Mk.M2 540 lb bomb"
+    }
+   ],
+   "removed": [
+    {
+     "id": "mk-m2-540",
+     "name": "Mk.M2 540 lb"
+    }
+   ],
+   "changed": [
+    {
+     "id": "h-e-540",
+     "name": "H.E.540 lb",
+     "fields": [
+      {
+       "field": "damageValue",
+       "from": 2898,
+       "to": null
+      },
+      {
+       "field": "tntKg",
+       "from": 150.4,
+       "to": 150
+      },
+      {
+       "field": "massKg",
+       "from": 295,
+       "to": 254.91891194000002
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
   "date": "2026-10-02",
   "gameVersion": "2.59.0.45",
   "aircraft": {
