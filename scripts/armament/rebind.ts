@@ -69,7 +69,7 @@ export function rebindPlans(
         return { ...item, bombId: bomb.aliasOf, sheetBombId };
       }
       if (carried.has(bomb.id)) return item;
-      const replacement = byName(bomb, choices) ?? byMass(bomb, choices);
+      const replacement = byName(bomb, choices) ?? byMass(bomb, choices) ?? byWarhead(bomb, choices);
       if (!replacement) {
         note("(not in the game — dropped)");
         return null;
@@ -140,6 +140,19 @@ function byMass(bomb: Bomb, choices: Bomb[]): Bomb | null {
     return other !== null && FAMILY[choice.kind] === FAMILY[bomb.kind] && Math.abs(other - mass) <= mass * MASS_SLACK;
   });
   return closest(bomb, near);
+}
+
+/**
+ * For a guided bomb the aircraft hangs no guided one for, the carried plain
+ * bomb with the same damage — its warhead without the kit (the F-4EJ's
+ * "GCS-1-1" is the Mk 82 it hangs; only the F-4EJ Kai carries the kit). A
+ * general-purpose one before a retarded or armour-piercing one.
+ */
+function byWarhead(bomb: Bomb, choices: Bomb[]): Bomb | null {
+  if (FAMILY[bomb.kind] !== "guided" || bomb.damageValue === null) return null;
+  const same = choices.filter((choice) => FAMILY[choice.kind] === "bomb" && choice.damageValue === bomb.damageValue);
+  const plain = same.filter((choice) => choice.kind === "GP");
+  return closest(bomb, plain.length > 0 ? plain : same);
 }
 
 /** The same kind first, then the nearest mass, then the id — so a rerun picks the same one. */

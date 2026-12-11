@@ -452,8 +452,9 @@ describe("buildFor against the sheet", () => {
     const armament = armamentFor("usa-f-15e")!;
     const build = buildFor(armament, wantedOf("usa-f-15e", 0), standsIn)!;
     expect(bombsIn(build, armament).sort((a, b) => a.bombId.localeCompare(b.bombId))).toEqual([
-      { bombId: "agm-130", count: 2 },
+      { bombId: "gbu-39", count: 4 },
       { bombId: "gbu-64", count: 4 },
+      { bombId: "mk-82", count: 12 },
     ]);
   });
 
@@ -473,12 +474,14 @@ describe("buildFor against the sheet", () => {
   });
 
   it("makes up a bomb the pylons hang with its variant where they hang too few", () => {
-    // The Pe-2's ten FAB-100sv: two stations hang the plain one, eight the forged.
+    // The Pe-2's eight FAB-100sv: two stations hang the plain one, six the forged.
     const armament = armamentFor("ussr-pe-2-1")!;
     const build = buildFor(armament, wantedOf("ussr-pe-2-1", 0), standsIn)!;
     expect(bombsIn(build, armament).sort((a, b) => a.bombId.localeCompare(b.bombId))).toEqual([
-      { bombId: "100-kg-fab-100sv-forged", count: 8 },
+      { bombId: "100-kg-fab-100sv-forged", count: 6 },
       { bombId: "100sv", count: 2 },
+      { bombId: "250sv", count: 1 },
+      { bombId: "500sv", count: 1 },
     ]);
     // The B-52H's bay racks hang the M117 cone 90, its wing beams the cone 45.
     const b52 = armamentFor("usa-b-52h")!;
@@ -554,8 +557,10 @@ describe("plans put right to what the aircraft carries", () => {
     expect(lines).toEqual([
       "usa-p-47n-15 1@10000: 3 an-m65a1 + 7 hvar-uk-hvar → 1",
       "usa-p-47n-15 1@16000: 3 an-m65a1 + 7 hvar-uk-hvar → 1",
-      "usa-p-51d-20-na 1@10000: 2 an-m65a1 + 6 hvar-uk-hvar → 1",
-      "usa-p-51d-20-na 1@16000: 2 an-m65a1 + 6 hvar-uk-hvar → 0",
+      "usa-p-47m-1-re 1@16000: 3 an-m65a1 + 7 hvar-uk-hvar → 1",
+      "usa-p-47m-1-re 1@22000: 3 an-m65a1 + 7 hvar-uk-hvar → 1",
+      "usa-p-47m-1-re-2 1@16000: 3 an-m65a1 + 7 hvar-uk-hvar → 1",
+      "usa-p-47m-1-re-2 1@22000: 3 an-m65a1 + 7 hvar-uk-hvar → 1",
       "usa-a-1h 1@16000: 2 blu-1 + 3 mk-81 + 6 mk-82 + 8 mk-77 → 7",
       "usa-a-1h 3@16000: 4 an-m64a1 + 6 mk-82 + 3 mk-81 + 2 blu-1 + 4 mk-77 → 6",
       "usa-a-1h 3@22000: 4 an-m64a1 + 6 mk-82 + 3 mk-81 + 2 blu-1 + 4 mk-77 → 4",
@@ -564,6 +569,7 @@ describe("plans put right to what the aircraft carries", () => {
       "germany-me-410-a-1 1@6000: 8 sc50 → 1",
       "germany-me-410-a-1 1@10000: 8 sc50 → 0",
       "germany-ju-188-a-2 2@16000: 1 fc500 + 1 sc250 + 10 sc50 + 1 sc1800 → 2",
+      "germany-mig-23bn 1@25900: 6 500m-62 → 1",
       "ussr-su-6 1@10000: 2 50sv + 16 ao-25 → 0",
       "britain-wirraway 1@4000: 2 g-p-500 + 1 g-p-250 → 1",
       "britain-wirraway 1@6000: 2 g-p-500 + 1 g-p-250 → 0",
@@ -574,7 +580,6 @@ describe("plans put right to what the aircraft carries", () => {
       "china-f-47n-25-re 1@16000: 3 an-m65a1 + 7 hvar → 1",
       "china-f-100f 1@25900: 5 blu-27 → 2",
       "china-f-100f 2@25900: 5 blu-27 → 2",
-      "china-a-5c 2@25900: 1 500-4 + 4 m117 → 0",
       "italy-me-210-ca-1 1@10000: 9 sc50 → 1",
       "israel-kfir-c-2 1@25900: 6 mk-83 + 5 mk-82 → 1",
     ]);

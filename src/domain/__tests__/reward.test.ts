@@ -84,10 +84,10 @@ describe("loadoutRewardMul", () => {
   const damageOf = (id: string) => byId.get(id)?.damageValue;
 
   it("prices a sheet loadout the way the game does, not the way the sheet does", () => {
-    // 12 × Mk 82: the sheet says 6.6; a real battle paid 5.6.
-    const f4j = plane("usa-f-4j").options[3];
-    expect(f4j.rewardMultiplier).toBe(6.6);
-    expect(loadoutRewardMul(f4j.schedules[0], damageOf, economy["usa-f-4j"], constants.bombing)! * 10).toBeCloseTo(5.58, 2);
+    // The F-4J with 12 × Mk 82: the sheet said 6.6 (up to 2.27); a real battle paid 5.6.
+    const f4j = plane("usa-f-4j").options[2].schedules[0];
+    const mk82s = { ...f4j, bases: [{ items: [{ bombId: "mk-82", count: 10 }] }, { items: [{ bombId: "mk-82", count: 2 }] }] };
+    expect(loadoutRewardMul(mk82s, damageOf, economy["usa-f-4j"], constants.bombing)! * 10).toBeCloseTo(5.58, 2);
     // The sheet files the Chinese B-25J-30 as a fighter (capped at 8); the game doesn't.
     const b25 = plane("china-b-25j-30").options[0];
     expect(b25.rewardMultiplier).toBe(8);

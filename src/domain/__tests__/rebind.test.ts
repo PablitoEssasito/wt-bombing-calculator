@@ -46,6 +46,24 @@ describe("rebindPlans", () => {
     expect(itemsOf(result)).toEqual([{ bombId: "g-p-1000-e", count: 1, sheetBombId: "an-m65a1" }]);
   });
 
+  it("else, for a guided bomb, the carried plain bomb with its warhead", () => {
+    // The F-4EJ's "GCS-1-1": a seeker kit on the Mk 82, which only the F-4EJ Kai hangs.
+    const kit = bomb("gcs-1-1", "GCS-1-1", "IR", 321, { damageValue: 2464 });
+    const mk82 = bomb("mk-82", "Mk 82", "GP", 241, { damageValue: 2464 });
+    const m117 = bomb("m117", "M117", "GP", 371, { damageValue: 3633 });
+    // Its retarded Snake Eye weighs nearer the kit, but the plain bomb comes first.
+    const snakeye = bomb("mk-82-snake-eye", "Mk 82 Snake Eye", "DRAG", 260, { damageValue: 2464 });
+    const result = rebindPlans(
+      [plane([{ bombId: "gcs-1-1", count: 10 }])],
+      [kit, mk82, m117, snakeye],
+      () => new Set(["mk-82", "m117", "mk-82-snake-eye"]),
+    );
+    expect(itemsOf(result)).toEqual([{ bombId: "mk-82", count: 10, sheetBombId: "gcs-1-1" }]);
+    // No plain bomb with that warhead: dropped, as before.
+    const none = rebindPlans([plane([{ bombId: "gcs-1-1", count: 10 }])], [kit, m117], () => new Set(["m117"]));
+    expect(itemsOf(none)).toEqual([]);
+  });
+
   it("reads a sheet row standing in for a game weapon as that weapon", () => {
     const result = rebindPlans([plane([{ bombId: "g-p-1000-l", count: 2 }])], BOMBS, () => new Set(["g-p-1000-e"]));
     expect(itemsOf(result)).toEqual([{ bombId: "g-p-1000-e", count: 2, sheetBombId: "g-p-1000-l" }]);

@@ -1,5 +1,1179 @@
 [
  {
+  "date": "2026-12-11",
+  "gameVersion": "2.62.0.34",
+  "aircraft": {
+   "added": [
+    {
+     "id": "usa-p-47m-1-re",
+     "name": "P-47M-1-RE",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-p-47m-1-re-2",
+     "name": "P-47M-1-RE",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-av-8a",
+     "name": "AV-8A",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-fj-4b-vmf-232",
+     "name": "FJ-4B VMF-232",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-16cm",
+     "name": "F-16CM",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-a-18d",
+     "name": "F/A-18D",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-15ex",
+     "name": "F-15EX",
+     "nation": "usa"
+    },
+    {
+     "id": "germany-mistel-2",
+     "name": "Mistel 2",
+     "nation": "germany"
+    },
+    {
+     "id": "germany-ar-234-c-3",
+     "name": "Ar 234 C-3",
+     "nation": "germany"
+    },
+    {
+     "id": "ussr-il-2-37",
+     "name": "IL-2-37",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-il-2m-avenger",
+     "name": "IL-2M Avenger",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-tu-2s-7",
+     "name": "Tu-2S (7)",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-tu-2s-1",
+     "name": "Tu-2S (1)",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-tu-2s-8",
+     "name": "Tu-2S (8)",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-su-15tm",
+     "name": "Su-15TM",
+     "nation": "ussr"
+    },
+    {
+     "id": "britain-firecrest",
+     "name": "Firecrest",
+     "nation": "britain"
+    },
+    {
+     "id": "britain-typhoon-ib-l",
+     "name": "Typhoon Ib/L",
+     "nation": "britain"
+    },
+    {
+     "id": "britain-typhoon-ib",
+     "name": "Typhoon Ib",
+     "nation": "britain"
+    },
+    {
+     "id": "japan-firefly-f-i",
+     "name": "Firefly F I",
+     "nation": "japan"
+    },
+    {
+     "id": "china-tu-2s-1",
+     "name": "Tu-2S (1)",
+     "nation": "china"
+    },
+    {
+     "id": "china-q-5d",
+     "name": "Q-5D",
+     "nation": "china"
+    },
+    {
+     "id": "china-j-7d",
+     "name": "J-7D",
+     "nation": "china"
+    },
+    {
+     "id": "italy-tu-2s-8",
+     "name": "Tu-2S (8)",
+     "nation": "italy"
+    },
+    {
+     "id": "israel-p-51d-20na",
+     "name": "P-51D-20NA",
+     "nation": "israel"
+    },
+    {
+     "id": "israel-f-15ia-ra-am-ii",
+     "name": "F-15IA Ra'am II",
+     "nation": "israel"
+    }
+   ],
+   "removed": [
+    {
+     "id": "usa-f-16c",
+     "name": "F-16C",
+     "nation": "usa"
+    },
+    {
+     "id": "ussr-tu-2s",
+     "name": "Tu-2S",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-tu-2s-44",
+     "name": "Tu-2S-44",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-tu-2s-59",
+     "name": "Tu-2S-59",
+     "nation": "ussr"
+    },
+    {
+     "id": "china-tu-2s-44",
+     "name": "Tu-2S-44",
+     "nation": "china"
+    },
+    {
+     "id": "italy-tu-2s-59",
+     "name": "Tu-2S-59",
+     "nation": "italy"
+    }
+   ],
+   "br": [
+    {
+     "id": "usa-a-10a",
+     "name": "A-10A",
+     "nation": "usa",
+     "from": 10.3,
+     "to": 9
+    },
+    {
+     "id": "usa-f-15c-msip-ii",
+     "name": "F-15C MSIP II",
+     "nation": "usa",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "usa-f-15e",
+     "name": "F-15E",
+     "nation": "usa",
+     "from": 14,
+     "to": 14.3
+    },
+    {
+     "id": "usa-f-16xl",
+     "name": "F-16XL",
+     "nation": "usa",
+     "from": 13,
+     "to": 13.3
+    },
+    {
+     "id": "usa-f-15c-g-eagle",
+     "name": "F-15C G. Eagle",
+     "nation": "usa",
+     "from": 14.3,
+     "to": 15
+    },
+    {
+     "id": "usa-f-a-18e",
+     "name": "F/A-18E",
+     "nation": "usa",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "germany-do-335-a-1",
+     "name": "Do 335 A-1",
+     "nation": "germany",
+     "from": 4.3,
+     "to": 4
+    },
+    {
+     "id": "germany-ia-58a",
+     "name": "IA.58A",
+     "nation": "germany",
+     "from": 4.7,
+     "to": 5
+    },
+    {
+     "id": "germany-mig-23mf",
+     "name": "MiG-23MF",
+     "nation": "germany",
+     "from": 11,
+     "to": 10.7
+    },
+    {
+     "id": "germany-f-4f-kws-lv",
+     "name": "F-4F KWS LV",
+     "nation": "germany",
+     "from": 13,
+     "to": 13.3
+    },
+    {
+     "id": "germany-mig-29",
+     "name": "MiG-29",
+     "nation": "germany",
+     "from": 12.7,
+     "to": 12.3
+    },
+    {
+     "id": "germany-ef-2000",
+     "name": "EF-2000",
+     "nation": "germany",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "germany-ef-2000-aesa",
+     "name": "EF-2000 AESA",
+     "nation": "germany",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "ussr-mig-23m",
+     "name": "MiG-23M",
+     "nation": "ussr",
+     "from": 11,
+     "to": 10.7
+    },
+    {
+     "id": "ussr-mig-29kr",
+     "name": "MiG-29KR",
+     "nation": "ussr",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "ussr-mig-29-9-12",
+     "name": "MiG-29 (9-12)",
+     "nation": "ussr",
+     "from": 12.7,
+     "to": 12.3
+    },
+    {
+     "id": "ussr-mig-29smt",
+     "name": "MiG-29SMT",
+     "nation": "ussr",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "ussr-su-27sm",
+     "name": "Su-27SM",
+     "nation": "ussr",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "ussr-su-25sm3",
+     "name": "Su-25SM3",
+     "nation": "ussr",
+     "from": 11.7,
+     "to": 10.7
+    },
+    {
+     "id": "ussr-su-34",
+     "name": "Su-34",
+     "nation": "ussr",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "ussr-su-30mk2",
+     "name": "Su-30MK2",
+     "nation": "ussr",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "ussr-mig-29m",
+     "name": "MiG-29M",
+     "nation": "ussr",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "ussr-su-30sm",
+     "name": "Su-30SM",
+     "nation": "ussr",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "ussr-su-30sm2",
+     "name": "Su-30SM2",
+     "nation": "ussr",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "britain-buccaneer-2b",
+     "name": "Buccaneer 2B",
+     "nation": "britain",
+     "from": 10.7,
+     "to": 9.7
+    },
+    {
+     "id": "britain-typhoon-fgr-4",
+     "name": "Typhoon FGR.4",
+     "nation": "britain",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "britain-typhoon-aesa",
+     "name": "Typhoon AESA",
+     "nation": "britain",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "britain-f-a-18f",
+     "name": "F/A-18F",
+     "nation": "britain",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "japan-f-15j-m",
+     "name": "F-15J(M)",
+     "nation": "japan",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "japan-f-2a",
+     "name": "F-2A",
+     "nation": "japan",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "japan-mig-29n",
+     "name": "MiG-29N",
+     "nation": "japan",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "japan-su-30mkm",
+     "name": "Su-30MKM",
+     "nation": "japan",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "china-a-5c",
+     "name": "A-5C",
+     "nation": "china",
+     "from": 10.7,
+     "to": 11
+    },
+    {
+     "id": "china-f-16a-mlu",
+     "name": "F-16A MLU",
+     "nation": "china",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "china-j-10a",
+     "name": "J-10A",
+     "nation": "china",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "china-j-11a",
+     "name": "J-11A",
+     "nation": "china",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "china-j-11b",
+     "name": "J-11B",
+     "nation": "china",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "china-su-30mkk",
+     "name": "Su-30MKK",
+     "nation": "china",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "china-j-10c",
+     "name": "J-10C",
+     "nation": "china",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "china-j-16",
+     "name": "J-16",
+     "nation": "china",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "china-j-15t",
+     "name": "J-15T",
+     "nation": "china",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "italy-mig-23mf",
+     "name": "MiG-23MF",
+     "nation": "italy",
+     "from": 11,
+     "to": 10.7
+    },
+    {
+     "id": "italy-mig-29",
+     "name": "MiG-29",
+     "nation": "italy",
+     "from": 12.7,
+     "to": 12.3
+    },
+    {
+     "id": "italy-mig-29-sniper",
+     "name": "MiG-29 Sniper",
+     "nation": "italy",
+     "from": 12.7,
+     "to": 12.3
+    },
+    {
+     "id": "italy-f-2000a",
+     "name": "F-2000A",
+     "nation": "italy",
+     "from": 14.3,
+     "to": 14.7
+    },
+    {
+     "id": "italy-f-2000a-aesa",
+     "name": "F-2000A AESA",
+     "nation": "italy",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "france-mirage-2k-5f",
+     "name": "Mirage 2K-5F",
+     "nation": "france",
+     "from": 14,
+     "to": 14.3
+    },
+    {
+     "id": "france-rafale-c-f3",
+     "name": "Rafale C F3",
+     "nation": "france",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "france-rafale-m-f3-r",
+     "name": "Rafale M F3-R",
+     "nation": "france",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "sweden-saab-f-35",
+     "name": "Saab F-35",
+     "nation": "sweden",
+     "from": 10.3,
+     "to": 9.7
+    },
+    {
+     "id": "sweden-jas39e",
+     "name": "JAS39E",
+     "nation": "sweden",
+     "from": 14.3,
+     "to": 15
+    },
+    {
+     "id": "israel-kfir-canard",
+     "name": "Kfir Canard",
+     "nation": "israel",
+     "from": 11,
+     "to": 11.3
+    },
+    {
+     "id": "israel-f-16c-barak-ii",
+     "name": "F-16C Barak II",
+     "nation": "israel",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "israel-baz-meshupar",
+     "name": "Baz Meshupar",
+     "nation": "israel",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "israel-f-16d-barak-ii",
+     "name": "F-16D Barak II",
+     "nation": "israel",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "israel-f-16i-sufa",
+     "name": "F-16I Sufa",
+     "nation": "israel",
+     "from": 13.7,
+     "to": 14
+    },
+    {
+     "id": "israel-f-15i-ra-am",
+     "name": "F-15I Ra'am",
+     "nation": "israel",
+     "from": 14,
+     "to": 14.3
+    },
+    {
+     "id": "israel-f-4e-aup",
+     "name": "F-4E AUP",
+     "nation": "israel",
+     "from": 13,
+     "to": 13.3
+    },
+    {
+     "id": "israel-kfir-c-10",
+     "name": "Kfir C.10",
+     "nation": "israel",
+     "from": 13.3,
+     "to": 13.7
+    },
+    {
+     "id": "israel-rafale-eg",
+     "name": "Rafale EG",
+     "nation": "israel",
+     "from": 14.7,
+     "to": 15
+    }
+   ],
+   "loadouts": [
+    {
+     "id": "usa-a-20g-25",
+     "name": "A-20G-25",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-p-51d-20-na",
+     "name": "P-51D-20-NA",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-a-1h",
+     "name": "A-1H",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-fj-4b",
+     "name": "FJ-4B",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-av-8c",
+     "name": "AV-8C",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-b-52h",
+     "name": "B-52H",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-5e",
+     "name": "F-5E",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-4j",
+     "name": "F-4J",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-4s",
+     "name": "F-4S",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-av-8b-na",
+     "name": "AV-8B (NA)",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-av-8b-plus",
+     "name": "AV-8B Plus",
+     "nation": "usa"
+    },
+    {
+     "id": "usa-f-15e",
+     "name": "F-15E",
+     "nation": "usa"
+    },
+    {
+     "id": "germany-ia-58a",
+     "name": "IA.58A",
+     "nation": "germany"
+    },
+    {
+     "id": "germany-mig-23bn",
+     "name": "MiG-23BN",
+     "nation": "germany"
+    },
+    {
+     "id": "germany-mig-23mla",
+     "name": "MiG-23MLA",
+     "nation": "germany"
+    },
+    {
+     "id": "germany-mig-23mf",
+     "name": "MiG-23MF",
+     "nation": "germany"
+    },
+    {
+     "id": "ussr-po-2",
+     "name": "Po-2",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-il-2-1941",
+     "name": "IL-2 (1941)",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-il-2-1942",
+     "name": "IL-2 (1942)",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-db-3b",
+     "name": "DB-3B",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-pe-2-1",
+     "name": "Pe-2-1",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-pe-2-31",
+     "name": "Pe-2-31",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-pe-2-83",
+     "name": "Pe-2-83",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-il-2-m-82",
+     "name": "IL-2 M-82",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-il-2m-1943",
+     "name": "IL-2M (1943)",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-il-2m-type-3",
+     "name": "IL-2M type 3",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-pe-2-110",
+     "name": "Pe-2-110",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-a-20g-30",
+     "name": "A-20G-30",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-p-47d-27",
+     "name": "P-47D-27",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-b-25j-30",
+     "name": "B-25J-30",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-mig-23m",
+     "name": "MiG-23M",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-mig-23mld",
+     "name": "MiG-23MLD",
+     "nation": "ussr"
+    },
+    {
+     "id": "ussr-mig-23ml",
+     "name": "MiG-23ML",
+     "nation": "ussr"
+    },
+    {
+     "id": "britain-beaufort-viii",
+     "name": "Beaufort VIII",
+     "nation": "britain"
+    },
+    {
+     "id": "britain-phantom-fgr-2",
+     "name": "Phantom FGR.2",
+     "nation": "britain"
+    },
+    {
+     "id": "britain-phantom-fg-1",
+     "name": "Phantom FG.1",
+     "nation": "britain"
+    },
+    {
+     "id": "britain-jaguar-gr-1a",
+     "name": "Jaguar GR.1A",
+     "nation": "britain"
+    },
+    {
+     "id": "japan-ki-49-i",
+     "name": "Ki-49-I",
+     "nation": "japan"
+    },
+    {
+     "id": "japan-ki-49-iia",
+     "name": "Ki-49-IIa",
+     "nation": "japan"
+    },
+    {
+     "id": "japan-av-8s",
+     "name": "AV-8S",
+     "nation": "japan"
+    },
+    {
+     "id": "japan-f-4ej",
+     "name": "F-4EJ",
+     "nation": "japan"
+    },
+    {
+     "id": "japan-av-8s-late",
+     "name": "AV-8S Late",
+     "nation": "japan"
+    },
+    {
+     "id": "japan-f-2a",
+     "name": "F-2A",
+     "nation": "japan"
+    },
+    {
+     "id": "china-q-5a",
+     "name": "Q-5A",
+     "nation": "china"
+    },
+    {
+     "id": "china-q-5l",
+     "name": "Q-5L",
+     "nation": "china"
+    },
+    {
+     "id": "china-a-5c",
+     "name": "A-5C",
+     "nation": "china"
+    },
+    {
+     "id": "china-j-16",
+     "name": "J-16",
+     "nation": "china"
+    },
+    {
+     "id": "italy-mig-23mf",
+     "name": "MiG-23MF",
+     "nation": "italy"
+    },
+    {
+     "id": "italy-av-8b-plus",
+     "name": "AV-8B Plus",
+     "nation": "italy"
+    },
+    {
+     "id": "france-leo-451-e",
+     "name": "LeO 451 (e)",
+     "nation": "france"
+    },
+    {
+     "id": "france-leo-451-l",
+     "name": "LeO 451 (l)",
+     "nation": "france"
+    },
+    {
+     "id": "france-b-26c",
+     "name": "B-26C",
+     "nation": "france"
+    },
+    {
+     "id": "france-m-b-162",
+     "name": "M.B.162",
+     "nation": "france"
+    },
+    {
+     "id": "sweden-jas39e",
+     "name": "JAS39E",
+     "nation": "sweden"
+    },
+    {
+     "id": "israel-f-15i-ra-am",
+     "name": "F-15I Ra'am",
+     "nation": "israel"
+    }
+   ]
+  },
+  "bombs": {
+   "added": [
+    {
+     "id": "cbu-58",
+     "name": "CBU-58/B Combined Effects Munition"
+    },
+    {
+     "id": "cbu-87",
+     "name": "CBU-87/B Combined Effects Munition"
+    },
+    {
+     "id": "jsow",
+     "name": "AGM-154A1 JSOW"
+    },
+    {
+     "id": "750-lb-jm117-cone-45",
+     "name": "750 lb JM117 cone 45"
+    },
+    {
+     "id": "mistel",
+     "name": "Aircraft-bomb Mistel"
+    },
+    {
+     "id": "rbk-500-at",
+     "name": "500 kg RBK-500-PTAB Combined Effects Munition"
+    },
+    {
+     "id": "rbk-500",
+     "name": "500 kg RBK-500 Combined Effects Munition"
+    },
+    {
+     "id": "250tsk",
+     "name": "250 kg FAB-250tseka"
+    },
+    {
+     "id": "bl755",
+     "name": "BL755 Combined Effects Munition"
+    },
+    {
+     "id": "gcs-1-1",
+     "name": "GCS-1 (Type I)"
+    },
+    {
+     "id": "gcs-1-2",
+     "name": "GCS-1 (Type II)"
+    },
+    {
+     "id": "250-cb",
+     "name": "250 kg 250-3 cluster"
+    },
+    {
+     "id": "blg66",
+     "name": "BLG66 Combined Effects Munition"
+    },
+    {
+     "id": "gb6a",
+     "name": "GB6A cluster missile"
+    },
+    {
+     "id": "pl-10",
+     "name": "PL-10 air-to-air missiles"
+    },
+    {
+     "id": "type-130-1",
+     "name": "Type 130-1 rockets"
+    },
+    {
+     "id": "aim-2000",
+     "name": "AIM-2000 IRIS-T air-to-air missiles"
+    },
+    {
+     "id": "sc250-j-a",
+     "name": "250 kg SC250 J/A Trialen Wasserbombe depth charge bomb"
+    },
+    {
+     "id": "mica-ir",
+     "name": "MICA-IR air-to-air missiles"
+    },
+    {
+     "id": "python-4",
+     "name": "Python 4 air-to-air missiles"
+    },
+    {
+     "id": "python-5",
+     "name": "Python 5 air-to-air missiles"
+    },
+    {
+     "id": "bina",
+     "name": "Bina guided missile"
+    },
+    {
+     "id": "fadak-1",
+     "name": "Fadak-1 rockets"
+    },
+    {
+     "id": "kosar",
+     "name": "Kosar rockets"
+    },
+    {
+     "id": "shafagh",
+     "name": "Shafagh rockets"
+    },
+    {
+     "id": "yasin",
+     "name": "Yasin guided bomb"
+    },
+    {
+     "id": "kab-500l-k",
+     "name": "500 kg KAB-500L-K guided cluster bomb"
+    },
+    {
+     "id": "kh-59mk2",
+     "name": "Kh-59MK2 penetrating warhead missile"
+    },
+    {
+     "id": "kh-59mk2-cluster",
+     "name": "Kh-59MK2 cluster missile"
+    },
+    {
+     "id": "kh-69",
+     "name": "Kh-69 penetrating warhead missile"
+    },
+    {
+     "id": "kh-69-cluster",
+     "name": "Kh-69 cluster missile"
+    },
+    {
+     "id": "r-74m",
+     "name": "R-74M air-to-air missiles"
+    },
+    {
+     "id": "r-74m2",
+     "name": "R-74M2 air-to-air missiles"
+    },
+    {
+     "id": "r-98mr",
+     "name": "R-98MR air-to-air missiles"
+    },
+    {
+     "id": "r-98mt",
+     "name": "R-98MT air-to-air missiles"
+    },
+    {
+     "id": "rvv-md",
+     "name": "RVV-MD air-to-air missiles"
+    },
+    {
+     "id": "rvv-md2",
+     "name": "RVV-MD2 air-to-air missiles"
+    },
+    {
+     "id": "rbk-500-umpk",
+     "name": "500 kg RBK-500 UMPK guided cluster bomb"
+    },
+    {
+     "id": "rb-98",
+     "name": "RB 98 air-to-air missiles"
+    },
+    {
+     "id": "flz-lwf-63-90",
+     "name": "Flz Lwf 63/90 air-to-air missiles"
+    },
+    {
+     "id": "aim-132",
+     "name": "AIM-132 ASRAAM air-to-air missiles"
+    },
+    {
+     "id": "an-mk44",
+     "name": "350 lb DB AN-MK44 depth charge"
+    },
+    {
+     "id": "agm-154a",
+     "name": "AGM-154A JSOW guided cluster bomb"
+    },
+    {
+     "id": "aim-26b",
+     "name": "AIM-26B Falcon air-to-air missiles"
+    },
+    {
+     "id": "aim-9p-5",
+     "name": "AIM-9P-5 Sidewinder air-to-air missiles"
+    },
+    {
+     "id": "aim-9x-2",
+     "name": "AIM-9X Block II Sidewinder air-to-air missiles"
+    },
+    {
+     "id": "mk-20-rockeye",
+     "name": "Mk 20 Rockeye cluster bomb"
+    }
+   ],
+   "removed": [
+    {
+     "id": "agm-154",
+     "name": "AGM-154A1 JSOW"
+    },
+    {
+     "id": "type-250-2",
+     "name": "250 kg Type 250-2 bomb"
+    },
+    {
+     "id": "test-torpedo",
+     "name": "test_torpedo"
+    },
+    {
+     "id": "jm117-750-lb",
+     "name": "750 lb JM117 cone 45 bomb"
+    }
+   ],
+   "changed": [
+    {
+     "id": "mk-13",
+     "name": "Mk.13",
+     "fields": [
+      {
+       "field": "damageValue",
+       "from": 5278,
+       "to": null
+      },
+      {
+       "field": "tntKg",
+       "from": 296.48,
+       "to": 296
+      },
+      {
+       "field": "massKg",
+       "from": 546.5,
+       "to": 547
+      }
+     ]
+    },
+    {
+     "id": "type-130-2",
+     "name": "Type 130-2 rockets",
+     "fields": [
+      {
+       "field": "damageValue",
+       "from": 444,
+       "to": null
+      }
+     ]
+    },
+    {
+     "id": "kh-25",
+     "name": "Kh-25 missiles",
+     "fields": [
+      {
+       "field": "damageValue",
+       "from": 2485,
+       "to": 2486
+      }
+     ]
+    },
+    {
+     "id": "kh-25ml",
+     "name": "Kh-25ML missiles",
+     "fields": [
+      {
+       "field": "damageValue",
+       "from": 2485,
+       "to": 2486
+      }
+     ]
+    },
+    {
+     "id": "r-60",
+     "name": "R-60 air-to-air missiles",
+     "fields": [
+      {
+       "field": "launchRangeM",
+       "from": 10000,
+       "to": 16000
+      }
+     ]
+    },
+    {
+     "id": "r-60m",
+     "name": "R-60M air-to-air missiles",
+     "fields": [
+      {
+       "field": "launchRangeM",
+       "from": 10000,
+       "to": 16000
+      }
+     ]
+    },
+    {
+     "id": "r-60mk",
+     "name": "R-60MK air-to-air missiles",
+     "fields": [
+      {
+       "field": "launchRangeM",
+       "from": 10000,
+       "to": 16000
+      }
+     ]
+    },
+    {
+     "id": "agm-119a-penguin",
+     "name": "AGM-119A Penguin missile",
+     "fields": [
+      {
+       "field": "seekerRangeM",
+       "from": 2500,
+       "to": 5000
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
   "date": "2026-10-06",
   "gameVersion": "2.59.0.51",
   "aircraft": {

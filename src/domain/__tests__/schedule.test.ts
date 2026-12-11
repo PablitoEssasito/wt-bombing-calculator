@@ -52,12 +52,12 @@ describe("buildPlan under the conditions the source assumes", () => {
   });
 
   it("counts a base the game's figures leave standing as standing, whatever the sheet counts", () => {
-    // The AV-8B Plus's ten GBU-38s: the sheet counts the base down; at the
-    // game's 2072 each they come to 20 720 of the 23 357 it takes.
-    const schedule = find("usa-av-8b-plus")
+    // The Su-6 (M-71F)'s plan: the sheet counts the base down at 9896; by the
+    // game's figures it comes to 8696 of the 9018 it takes.
+    const schedule = find("ussr-su-6-m-71f")
       .options.flatMap((option) => option.schedules)
       .find((s) => shortfallOf(s, bombs).length > 0)!;
-    const plan = buildPlan(schedule, bombs, { baseHp: 25900, mode: "rb", baseCount: 4 });
+    const plan = buildPlan(schedule, bombs, { baseHp: 10000, mode: "rb", baseCount: 4 });
 
     expect(schedule.basesDestroyed).toBe(1);
     expect(plan.source).toBe("sheet");
@@ -335,14 +335,14 @@ describe("shortfallOf", () => {
     expect(shortfallOf(schedule(7, null), bombs)).toEqual([]);
   });
 
-  it("finds the AV-8B Plus's ten GBU-38s among the sheet's own loadouts, and few others", () => {
+  it("finds the Su-6's plans among the sheet's own loadouts, and few others", () => {
     const flagged = aircraft.flatMap((plane) =>
       plane.options.flatMap((option) =>
         option.schedules.flatMap((s) => (shortfallOf(s, bombs).length > 0 ? [`${plane.id}@${s.baseHp}`] : [])),
       ),
     );
     expect(flagged).toEqual(
-      expect.arrayContaining(["usa-av-8b-plus@25900", "ussr-su-6-m-71f@10000"]),
+      expect.arrayContaining(["ussr-su-6-m-71f@10000", "ussr-su-6-am-42@10000"]),
     );
     // The plain Su-6's plan weighs more than it lifts, so the import put one it carries in its place.
     expect(flagged).not.toContain("ussr-su-6@10000");
