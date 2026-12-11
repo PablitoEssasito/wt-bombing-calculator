@@ -65,6 +65,10 @@ jobs:
           find out -name '__next._full.txt' -delete
           du -sh out
 
+      # Not needed for a workflow deploy, which skips Jekyll anyway; the one
+      # workaround reported to free a Pages deploy stuck at "syncing_files".
+      - run: touch out/.nojekyll
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
@@ -74,7 +78,19 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
+      # A healthy deploy takes well under a minute. Since November 2026 Pages
+      # sometimes stalls at "syncing_files" until the timeout; a timed-out
+      # attempt cancels its deployment, and a fresh one often goes through.
       - id: deployment
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          timeout: 180000
+
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 180000
