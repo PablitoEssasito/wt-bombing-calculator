@@ -55,6 +55,16 @@ jobs:
           # than an error.
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
 
+      # GitHub Pages publishes at most 1 GB, and the export writes every page's
+      # RSC payload twice: index.txt, which navigation fetches, and an identical
+      # __next._full.txt, which only a prefetch={true} link would ask for — the
+      # site has none, and the browser never requests one. Dropping the copies
+      # saves about a fifth of the site.
+      - name: Drop duplicate RSC payloads
+        run: |
+          find out -name '__next._full.txt' -delete
+          du -sh out
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./out

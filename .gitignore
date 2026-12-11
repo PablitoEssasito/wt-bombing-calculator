@@ -45,7 +45,17 @@ next-env.d.ts
 
 TODOBYDEV
 CLAUDE.md
+CLAUDE.local.md
 AGENTS.md
+GEMINI.md
+.claude/
+.remember/
+.cursor/
+.cursorrules
+.codex/
+.gemini/
+.mcp.json
+.github/copilot-instructions.md
 
 # Playwright MCP snapshots and logs from browser checks
 /.playwright-mcp
