@@ -45,8 +45,10 @@ jobs:
           # The site's own domain has no path of its own to add — GitHub Pages
           # serves this repo under /wt-bombing-calculator instead, and
           # configure-pages already knows which because it read the repo's
-          # Pages settings above.
-          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io
+          # Pages settings above. Its origin is the host as Pages serves it, in
+          # lower case — the owner's name would put capitals into the sitemap
+          # that the canonical links don't have.
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # A measurement id isn't sensitive — it's visible in any page's own
           # source — so this is a repo variable (Settings > Secrets and
