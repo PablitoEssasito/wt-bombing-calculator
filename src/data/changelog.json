@@ -1,5 +1,116 @@
 [
  {
+  "date": "2026-12-15",
+  "gameVersion": "2.63.0.5",
+  "aircraft": {
+   "added": [],
+   "removed": [],
+   "br": [],
+   "loadouts": []
+  },
+  "bombs": {
+   "added": [
+    {
+     "id": "gb6a-ch-gb6a-cluster",
+     "name": "GB6A cluster missile"
+    },
+    {
+     "id": "iris-t",
+     "name": "AIM-2000 IRIS-T air-to-air missiles"
+    },
+    {
+     "id": "asraam",
+     "name": "AIM-132 ASRAAM air-to-air missiles"
+    },
+    {
+     "id": "agm-154c1",
+     "name": "AGM-154C1 JSOW guided bomb"
+    }
+   ],
+   "removed": [
+    {
+     "id": "aim-2000",
+     "name": "AIM-2000 IRIS-T air-to-air missiles"
+    },
+    {
+     "id": "aim-132",
+     "name": "AIM-132 ASRAAM air-to-air missiles"
+    }
+   ],
+   "changed": [
+    {
+     "id": "gb6a",
+     "name": "GB6A penetrating warhead missile",
+     "fields": [
+      {
+       "field": "damageValue",
+       "from": 24,
+       "to": 2743
+      },
+      {
+       "field": "tntKg",
+       "from": 0.29,
+       "to": 138.6
+      },
+      {
+       "field": "massKg",
+       "from": 594,
+       "to": 500
+      },
+      {
+       "field": "launchRangeM",
+       "from": 230000,
+       "to": 280000
+      },
+      {
+       "field": "machMax",
+       "from": 0.85,
+       "to": 0.9
+      },
+      {
+       "field": "explosiveMassKg",
+       "from": 0.228,
+       "to": 90
+      }
+     ]
+    },
+    {
+     "id": "bina",
+     "name": "Bina guided missile",
+     "fields": [
+      {
+       "field": "massKg",
+       "from": 210.47,
+       "to": 187.7
+      }
+     ]
+    },
+    {
+     "id": "kh-59mk2",
+     "name": "Kh-59MK2 penetrating warhead missile",
+     "fields": [
+      {
+       "field": "seekerRangeM",
+       "from": null,
+       "to": 20000
+      }
+     ]
+    },
+    {
+     "id": "kh-59mk2-cluster",
+     "name": "Kh-59MK2 cluster missile",
+     "fields": [
+      {
+       "field": "seekerRangeM",
+       "from": null,
+       "to": 20000
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
   "date": "2026-12-11",
   "gameVersion": "2.62.0.34",
   "aircraft": {
