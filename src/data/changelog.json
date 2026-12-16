@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-16",
+  "gameVersion": "2.63.0.12",
+  "aircraft": {
+   "added": [],
+   "removed": [],
+   "br": [],
+   "loadouts": []
+  },
+  "bombs": {
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "id": "asraam",
+     "name": "AIM-132 ASRAAM air-to-air missiles",
+     "fields": [
+      {
+       "field": "launchRangeM",
+       "from": 25000,
+       "to": 50000
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
   "date": "2026-12-15",
   "gameVersion": "2.63.0.5",
   "aircraft": {
