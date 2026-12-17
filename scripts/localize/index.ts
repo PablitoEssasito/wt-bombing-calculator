@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Aircraft } from "../../src/domain/types";
 import { PREFIXED_LOCALES } from "../../src/i18n/locales";
+import { loadLangCsv } from "../shared/lang";
 import { langColumns, parseLangCsv } from "./parse";
 
 /**
@@ -21,9 +22,6 @@ import { langColumns, parseLangCsv } from "./parse";
  * Run after `images` and `armament` (it reads both), with `--cache` to reuse
  * the downloaded files.
  */
-const LANG_URL = (file: string) =>
-  `https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/lang.vromfs.bin_u/lang/${file}`;
-const CACHE_DIR = path.join(process.cwd(), ".cache", "lang");
 const DATA = path.join(process.cwd(), "src", "data");
 const OUT = path.join(DATA, "names.json");
 /** The game's own labels for the armament pages' figures, in every language the site has. */
@@ -84,16 +82,7 @@ const COLUMN_OF = { pl: "Polish", ru: "Russian" } as const;
 
 type Round = { file: string; name: string | null; short: string | null };
 
-async function loadCsv(file: string): Promise<string> {
-  const cached = path.join(CACHE_DIR, file);
-  if (useCache && existsSync(cached)) return readFile(cached, "utf8");
-  const response = await fetch(LANG_URL(file));
-  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
-  const text = await response.text();
-  await mkdir(CACHE_DIR, { recursive: true });
-  await writeFile(cached, text, "utf8");
-  return text;
-}
+const loadCsv = (file: string) => loadLangCsv(file, useCache);
 
 type Compact = { files: string[]; stores: { n: string; s?: string }[] };
 

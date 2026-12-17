@@ -2,9 +2,10 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { decodeArmament, type CompactArmament } from "../../src/domain/armament-data";
-import { effectiveBaseHp } from "../../src/domain/base-hp";
+import { effectiveBaseHp, reachableBaseHps } from "../../src/domain/base-hp";
 import { BASE_BLEED, NATIONS, type BaseHp, type Nation } from "../../src/domain/constants";
 import { fitsSetup, nearestCarried, nearestSetup, splitIntoBases, type Rounds, type Split } from "../../src/domain/fit";
+import { gamePlans } from "../../src/domain/game-plans";
 import type { Aircraft, Bomb, LoadoutItem, LoadoutOption, Schedule } from "../../src/domain/types";
 import { carriedWithin, variantOf } from "../../src/domain/loadout";
 import { shortfallOf } from "../../src/domain/schedule";
@@ -262,13 +263,14 @@ async function main() {
     for (const line of unplaced) console.error(`        ${line}`);
     process.exitCode = 1;
   }
+  const hardpoints = JSON.parse(await readFile(OUT_ARMAMENT, "utf8")) as CompactArmament;
   const plans = fitPlans(
-    reboundPlans,
+    planGameOnly(reboundPlans, unitIds, bombs, hardpoints),
     unitIds,
     byUnit,
     catalogue,
     new Map(bombs.map((bomb) => [bomb.id, bomb])),
-    JSON.parse(await readFile(OUT_ARMAMENT, "utf8")) as CompactArmament,
+    hardpoints,
     wpcost.presets,
   );
   await writeFile(path.join(DATA_DIR, "aircraft.json"), JSON.stringify(plans), "utf8");
@@ -802,6 +804,8 @@ function weighLoadouts(
  * every import starts again from the sheet's.
  */
 function withSheetPlans(plane: Aircraft): Aircraft {
+  // One the sheet does not list has none of its plans: they are all worked out again (`planGameOnly`).
+  if (plane.source === "game") return { ...plane, options: [] };
   return {
     ...plane,
     options: plane.options.filter((option) => !option.gameSetup).map((option) => ({
@@ -814,6 +818,60 @@ function withSheetPlans(plane: Aircraft): Aircraft {
       }),
     })),
   };
+}
+
+/**
+ * Loadouts for the aircraft the sheet does not list yet (src/domain/game-plans.ts),
+ * out of the weapons they hang that the game itself prices for bases — what
+ * the reward is paid by — leaving nuclear bombs out. A base is counted as in
+ * a four-base Air RB match, as the sheet counts its own.
+ */
+function planGameOnly(
+  aircraft: Aircraft[],
+  unitIds: Record<string, string>,
+  bombs: Bomb[],
+  hardpoints: CompactArmament,
+): Aircraft[] {
+  const priced = new Map(
+    bombs
+      .filter(
+        (bomb) =>
+          bomb.damageSource === "game" &&
+          (bomb.damageValue ?? 0) > 0 &&
+          (bomb.category === "bomb" || bomb.category === "rocket") &&
+          !bomb.tags?.includes("nuclear"),
+      )
+      .map((bomb) => [bomb.id, bomb]),
+  );
+  const thresholdOf = (baseHp: BaseHp) => effectiveBaseHp(baseHp, "rb", 4) * BASE_BLEED;
+  const lines: string[] = [];
+  const out = aircraft.map((plane) => {
+    if (plane.source !== "game") return plane;
+    const armament = decodeArmament(hardpoints, unitIds[plane.id] ?? "", () => null);
+    if (!armament) {
+      lines.push(`${plane.nation}/${plane.name}: no hardpoints in the game's files — no loadout`);
+      return plane;
+    }
+    const hung = new Set(
+      armament.hardpoints.flatMap((h) => h.options.flatMap((o) => o.stores.flatMap(({ store }) => store.bomb?.id ?? []))),
+    );
+    const weapons = [...hung].flatMap((bombId) => {
+      const bomb = priced.get(bombId);
+      return bomb ? [{ bombId, damage: bomb.damageValue!, massKg: bomb.massKg ?? 0 }] : [];
+    });
+    const options = gamePlans(armament, weapons, reachableBaseHps(plane.br), thresholdOf);
+    const most = options[0]?.schedules[0];
+    lines.push(
+      `${plane.nation}/${plane.name}: ${options.length} loadout(s)` +
+        (most ? `, up to ${most.basesDestroyed} × ${most.bases[0].items.map((i) => `${i.count} × ${i.bombId}`).join(" + ")}` : ""),
+    );
+    return { ...plane, options };
+  });
+  if (lines.length > 0) {
+    console.log(`note  ${lines.length} aircraft the sheet does not list yet, loadouts worked out from the game's:`);
+    for (const line of lines) console.log(`        ${line}`);
+  }
+  return out;
 }
 
 /**

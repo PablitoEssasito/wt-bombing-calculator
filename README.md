@@ -146,6 +146,14 @@ computed — and then held to the game (`scripts/armament/rebind.ts`, `src/domai
 Change the mode, the map or the bracket and the same payload is redistributed against
 the new base health, labelled as recalculated.
 
+Aircraft a patch adds before the sheet lists them (`scripts/images/game-only.ts`, by the
+game's unit name) get plans worked out the way the sheet lays out most jets'
+(`src/domain/game-plans.ts`): the pack of one or two weapons the game prices that
+destroys a base and hangs on the pylons exactly the most times over — between equals,
+one weapon before two, fewer rounds, then the lighter — and one loadout per number of
+bases up to that, the same pack on every base. Once the sheet lists one, its row takes
+over.
+
 ## The loadout creator
 
 The spreadsheet is one hand-picked answer per aircraft. Underneath it, the game itself
@@ -212,7 +220,7 @@ scripts/armament/     the game's weapons and hardpoints, read from the datamine
   rebind.ts             each plan's bombs onto those its aircraft really hangs
   parse.ts, index.ts    hardpoints, mass limits and rules for the loadout creator
 scripts/bomb-icons/   each weapon's icon as the game's loadout menu draws it
-scripts/images/       aircraft renders and tech-tree icons, matched off the wiki
+scripts/images/       aircraft renders and tech-tree icons, matched off the wiki; adds the game-only aircraft
 scripts/localize/     Polish and Russian names, from the game's own localisation files
 scripts/battle-ratings/  BRs, reward multipliers and constants, from wpcost/warpoints/rank/items
 scripts/bases/        base HP from the game's mission templates

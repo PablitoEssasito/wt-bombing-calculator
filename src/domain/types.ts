@@ -261,6 +261,12 @@ export type Aircraft = {
   br: number;
   category: VehicleCategory;
   options: LoadoutOption[];
+  /**
+   * Present, as "game", only on an aircraft the sheet has no row for yet
+   * (scripts/images/game-only.ts): its loadouts are worked out on every import
+   * from what it hangs in the game (src/domain/game-plans.ts).
+   */
+  source?: "game";
 };
 
 /** AB, RB, SB — null where the aircraft can't be flown in that mode. */
