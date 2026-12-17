@@ -4,7 +4,16 @@ import { Wrench } from "lucide-react";
 import { useMemo } from "react";
 import { effectiveBaseHp, reachableBaseHps } from "@/domain/base-hp";
 import { BASE_COUNTS, GAME_MODES, type BaseCount, type BaseHp, type GameMode } from "@/domain/constants";
-import { buildFor, releaseLimitOf, variantOf, violationsOf, type Armament, type Build } from "@/domain/loadout";
+import {
+  buildFor,
+  buildWithMissiles,
+  missilesIn,
+  releaseLimitOf,
+  variantOf,
+  violationsOf,
+  type Armament,
+  type Build,
+} from "@/domain/loadout";
 import { defaultTarget, pickLoadout, stanceOf, type Stance } from "@/domain/recommend";
 import {
   buildPlan,
@@ -147,8 +156,9 @@ export function AircraftPlanner({
   const multiplier = payload !== null ? Math.round(payload * 100) / 10 : active.rewardMultiplier;
 
   // What is shown, hung pylon by pylon, for the creator to open on — a bomb
-  // the pylons don't hang taking a variant they do (see `buildFor`). Not
-  // where the sheet leaves bases unwritten ("+ 2"), whose bombs nobody knows.
+  // the pylons don't hang taking a variant they do (see `buildFor`), and the
+  // most air-to-air missiles the pylons left free take beside it. Not where
+  // the sheet leaves bases unwritten ("+ 2"), whose bombs nobody knows.
   const armament = creator?.armament ?? null;
   const creatorBuild = useMemo(() => {
     if (!armament || unknownLoad) return null;
@@ -158,8 +168,9 @@ export function AircraftPlanner({
       return bomb !== undefined && of !== undefined && variantOf(bomb, of);
     };
     const wanted = mountedIn(shown).map((item) => ({ bombId: item.bomb.id, count: item.count }));
-    return buildFor(armament, wanted, standsIn);
+    return buildWithMissiles(armament, wanted, standsIn) ?? buildFor(armament, wanted, standsIn);
   }, [armament, unknownLoad, shown, bombsById]);
+  const missiles = armament && creatorBuild ? missilesIn(creatorBuild, armament) : [];
   // Known only where the load maps onto the pylons: the limit is the presets'.
   const releaseLimit = armament && creatorBuild ? releaseLimitOf(creatorBuild, armament) : null;
 
@@ -264,6 +275,12 @@ export function AircraftPlanner({
           <p className="text-sm text-ink-dim">
             <AnimatedCount forms={m.common.bases} value={shown.basesDestroyed} /> ·{" "}
             <ItemList items={mountedIn(shown)} />
+            {missiles.length > 0 ? (
+              <span title={m.planner.missilesTitle} className="nums cursor-help">
+                {" + "}
+                {missiles.map((missile) => `${missile.count} × ${missile.name}`).join(", ")}
+              </span>
+            ) : null}
             {multiplier !== null ? (
               <>
                 {" "}

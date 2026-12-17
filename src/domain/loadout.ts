@@ -45,6 +45,12 @@ export type Store = {
    * doesn't count — guns, fuel, most missiles — which is 0 to the game.
    */
   damage: number | null;
+  /**
+   * For an air-to-air missile: its row, how many the store holds, whether it
+   * homes on heat, and its launch range — what the planner fills the pylons
+   * a load leaves free with (`buildWithMissiles`).
+   */
+  missile?: { id: string; count: number; ir: boolean; rangeM: number };
 };
 
 export type SlotOption = {
@@ -612,4 +618,216 @@ function hangAs(
     if (build) return build;
   }
   return null;
+}
+
+/** Air-to-air missiles a build hangs, by row, with the name the game gives them where space is tight. */
+export type MissileCount = { id: string; name: string; count: number };
+
+export function missilesIn(build: Build, armament: Armament): MissileCount[] {
+  const byId = new Map<string, MissileCount>();
+  for (const [slot, name] of build) {
+    for (const { store, count } of optionAt(armament, slot, name)?.stores ?? []) {
+      if (!store.missile) continue;
+      const known = byId.get(store.missile.id) ?? { id: store.missile.id, name: store.short ?? store.name, count: 0 };
+      known.count += store.missile.count * count;
+      byId.set(store.missile.id, known);
+    }
+  }
+  return [...byId.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/** What `compareMissiles` weighs, for the missiles a build hangs. */
+export function missileScoreOf(build: Build, armament: Armament): MissileScore {
+  const score: MissileScore = { total: 0, ir: 0, rangeM: 0 };
+  for (const [slot, name] of build) {
+    for (const { store, count } of optionAt(armament, slot, name)?.stores ?? []) {
+      if (!store.missile) continue;
+      const n = store.missile.count * count;
+      score.total += n;
+      if (store.missile.ir) score.ir += n;
+      score.rangeM += store.missile.rangeM * n;
+    }
+  }
+  return score;
+}
+
+/**
+ * Steps the missile search may take; past it, the best build found so far
+ * stands. It runs in the browser on every change to the plan, so it is kept
+ * short — the bound usually settles it in a few hundred.
+ */
+const MISSILE_SEARCH_LIMIT = 50_000;
+
+/** Heat-seekers worth keeping a place for — a pair, for the close fight, usually on the wingtips. */
+const IR_WANTED = 2;
+
+export type MissileScore = { total: number; ir: number; rangeM: number };
+
+/** Positive when a is the better set: more missiles, then a pair of heat-seekers, then the longer reach. */
+export const compareMissiles = (a: MissileScore, b: MissileScore) => valueOf(a) - valueOf(b);
+
+/** `compareMissiles` as one number: missiles outweigh any pair of heat-seekers, which outweighs any reach. */
+const valueOf = (score: MissileScore) =>
+  score.total * 1e12 + Math.min(score.ir, IR_WANTED) * 1e10 + score.rangeM;
+
+/**
+ * `buildFor`'s bombs, hung so that the pylons they leave free take the most
+ * air-to-air missiles — then a pair of heat-seekers among them, then the
+ * longest reach — within the load limit and the game's exclusions. The bombs
+ * are taken exactly as `buildFor` takes them, exact first, then with the
+ * fewest spare rounds, but never over the load limit: a load that only hangs
+ * over it is left to `buildFor`. Null where the aircraft hangs no missile, or
+ * the bombs do not hang within the limit.
+ */
+export function buildWithMissiles(
+  armament: Armament,
+  wanted: { bombId: string; count: number }[],
+  standsIn: (bombId: string, forBombId: string) => boolean,
+): Build | null {
+  const carriesMissiles = armament.hardpoints.some((h) =>
+    h.options.some((o) => o.stores.length > 0 && o.stores.every(({ store }) => store.missile)),
+  );
+  if (!carriesMissiles) return null;
+  const hung = new Set(
+    armament.hardpoints.flatMap((hardpoint) =>
+      hardpoint.options.flatMap((option) => option.stores.flatMap(({ store }) => (store.bomb ? [store.bomb.id] : []))),
+    ),
+  );
+  const named = [...new Set(wanted.map((w) => w.bombId))];
+  const unhung = named.filter((bombId) => !hung.has(bombId));
+  // The first try `buildFor`'s own search hangs the bombs in is the one the
+  // missiles are fitted around — the bombs' search is the quick one.
+  for (const standInFor of unhung.length < named.length ? [unhung, named] : [unhung]) {
+    for (let overshoot = 0; overshoot <= MAX_OVERSHOOT; overshoot++) {
+      const bombs = hangAs(armament, wanted, standsIn, standInFor, [{ limitKg: armament.maxLoadKg, overshoot }], false);
+      if (bombs) return missileSearch(armament, wanted, standsIn, standInFor, overshoot) ?? bombs;
+    }
+  }
+  return null;
+}
+
+/** One try of `buildWithMissiles`: which bombs a variant may stand in for, how many spare rounds. */
+function missileSearch(
+  armament: Armament,
+  wanted: { bombId: string; count: number }[],
+  standsIn: (bombId: string, forBombId: string) => boolean,
+  standInFor: string[],
+  overshoot: number,
+): Build | null {
+  const keyOf = (bombId: string) =>
+    wanted.some((w) => w.bombId === bombId)
+      ? bombId
+      : (standInFor.find((forBombId) => standsIn(bombId, forBombId)) ?? null);
+  const target = new Map<string, number>();
+  for (const { bombId, count } of wanted) target.set(bombId, (target.get(bombId) ?? 0) + count);
+  const keys = [...target.keys()];
+  if (keys.length === 0) return null;
+
+  type Choice = { name: string; rounds: number[]; kg: number; score: MissileScore };
+  const none: MissileScore = { total: 0, ir: 0, rangeM: 0 };
+  const stations = armament.hardpoints.map((hardpoint) => {
+    const bombs: Choice[] = [];
+    const missiles: Choice[] = [];
+    for (const option of hardpoint.options) {
+      if (option.stores.length === 0) continue;
+      const kg = massOfOption(option);
+      if (option.stores.every(({ store }) => store.missile)) {
+        const score = { ...none };
+        for (const { store, count } of option.stores) {
+          const n = store.missile!.count * count;
+          score.total += n;
+          if (store.missile!.ir) score.ir += n;
+          score.rangeM += store.missile!.rangeM * n;
+        }
+        missiles.push({ name: option.name, rounds: keys.map(() => 0), kg, score });
+        continue;
+      }
+      const rounds = keys.map(() => 0);
+      let usable = true;
+      for (const { store, count } of option.stores) {
+        const key = store.bomb ? keyOf(store.bomb.id) : null;
+        const at = key === null ? -1 : keys.indexOf(key);
+        if (at < 0) {
+          usable = false;
+          break;
+        }
+        rounds[at] += store.bomb!.count * count;
+      }
+      if (usable && rounds.some((n) => n > 0)) bombs.push({ name: option.name, rounds, kg, score: none });
+    }
+    bombs.sort((a, b) => b.rounds.reduce((s, n) => s + n, 0) - a.rounds.reduce((s, n) => s + n, 0));
+    missiles.sort((a, b) => compareMissiles(b.score, a.score));
+    return { slot: hardpoint.index, choices: [...bombs, ...missiles] };
+  });
+
+  // The most of each bomb, and the best missiles, the stations from here on could still take.
+  const room = stations.map(() => keys.map(() => 0));
+  room.push(keys.map(() => 0));
+  const missileRoom: MissileScore[] = stations.map(() => ({ ...none }));
+  missileRoom.push({ ...none });
+  for (let i = stations.length - 1; i >= 0; i--) {
+    const { choices } = stations[i];
+    room[i] = keys.map((_, k) => room[i + 1][k] + Math.max(0, ...choices.map((c) => c.rounds[k])));
+    missileRoom[i] = {
+      total: missileRoom[i + 1].total + Math.max(0, ...choices.map((c) => c.score.total)),
+      ir: missileRoom[i + 1].ir + Math.max(0, ...choices.map((c) => c.score.ir)),
+      rangeM: missileRoom[i + 1].rangeM + Math.max(0, ...choices.map((c) => c.score.rangeM)),
+    };
+  }
+
+  // Each choice to the ones it can't go with, both ways round as `clashes` reads a rule.
+  const pick = (slot: number, option: string) => `${slot}\u0000${option}`;
+  const barred = new Map<string, Set<string>>();
+  for (const rule of armament.exclusions) {
+    const a = pick(rule.slot, rule.option);
+    const b = pick(rule.otherSlot, rule.otherOption);
+    barred.set(a, (barred.get(a) ?? new Set()).add(b));
+    barred.set(b, (barred.get(b) ?? new Set()).add(a));
+  }
+
+  const limitKg = armament.maxLoadKg;
+  const chosen = new Map<number, string>();
+  let best: { build: Build; value: number } | null = null;
+  let steps = 0;
+
+  const visit = (i: number, left: number[], spare: number, kg: number, score: MissileScore) => {
+    if (++steps > MISSILE_SEARCH_LIMIT) return;
+    if (left.some((n, k) => n > room[i][k])) return;
+    // Nothing from here on can beat the best found: it already has as much as these stations could add.
+    const bound = {
+      total: score.total + missileRoom[i].total,
+      ir: score.ir + missileRoom[i].ir,
+      rangeM: score.rangeM + missileRoom[i].rangeM,
+    };
+    if (best && valueOf(bound) <= best.value) return;
+    if (i === stations.length) {
+      best = { build: new Map(chosen), value: valueOf(score) };
+      return;
+    }
+    const { slot, choices } = stations[i];
+    for (const choice of choices) {
+      if (steps > MISSILE_SEARCH_LIMIT) return;
+      const extra = choice.rounds.reduce((sum, n, k) => sum + Math.max(0, n - Math.max(left[k], 0)), 0);
+      if (spare + extra > overshoot) continue;
+      if (limitKg !== null && kg + choice.kg > limitKg) continue;
+      const bars = barred.get(pick(slot, choice.name));
+      if (bars && [...chosen].some(([otherSlot, otherName]) => bars.has(pick(otherSlot, otherName)))) continue;
+      chosen.set(slot, choice.name);
+      visit(
+        i + 1,
+        left.map((n, k) => n - choice.rounds[k]),
+        spare + extra,
+        kg + choice.kg,
+        {
+          total: score.total + choice.score.total,
+          ir: score.ir + choice.score.ir,
+          rangeM: score.rangeM + choice.score.rangeM,
+        },
+      );
+      chosen.delete(slot);
+    }
+    visit(i + 1, left, spare, kg, score);
+  };
+  visit(0, keys.map((key) => target.get(key)!), 0, 0, none);
+  return best ? (best as { build: Build }).build : null;
 }

@@ -150,9 +150,15 @@ Aircraft a patch adds before the sheet lists them (`scripts/images/game-only.ts`
 game's unit name) get plans worked out the way the sheet lays out most jets'
 (`src/domain/game-plans.ts`): the pack of one or two weapons the game prices that
 destroys a base and hangs on the pylons exactly the most times over — between equals,
-one weapon before two, fewer rounds, then the lighter — and one loadout per number of
-bases up to that, the same pack on every base. Once the sheet lists one, its row takes
-over.
+the one that leaves room for the most air-to-air missiles, then one weapon before two,
+fewer rounds, then the lighter — and one loadout per number of bases up to that, the
+same pack on every base. Once the sheet lists one, its row takes over.
+
+On any aircraft that hangs air-to-air missiles, the planner hangs the bombs it shows so
+that the pylons they leave free take the most missiles — a pair of heat-seekers among
+them where it can, then the longest reach — within the load limit and the game's
+exclusions (`buildWithMissiles` in `src/domain/loadout.ts`), lists them beside the
+bombs, and opens the creator on that build.
 
 ## The loadout creator
 

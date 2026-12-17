@@ -1,5 +1,12 @@
 import type { Rounds } from "./fit";
-import { carriedWithin, type Armament } from "./loadout";
+import {
+  buildWithMissiles,
+  carriedWithin,
+  compareMissiles,
+  missileScoreOf,
+  type Armament,
+  type MissileScore,
+} from "./loadout";
 import type { BaseHp } from "./constants";
 import type { LoadoutOption, Schedule } from "./types";
 
@@ -8,8 +15,9 @@ import type { LoadoutOption, Schedule } from "./types";
  * the sheet lays out its own for most jets: one pack that brings a base down,
  * the one that brings down the most bases, and a loadout for each number of
  * bases up to that, every base given the same pack. Between packs that reach
- * as many, the sheet's own leaning: one weapon before two, fewer rounds before
- * more, then the lighter — which pays the better multiplier.
+ * as many, the one that leaves room for the most air-to-air missiles
+ * (`buildWithMissiles`), then the sheet's own leaning: one weapon before two,
+ * fewer rounds before more, then the lighter — which pays the better multiplier.
  *
  * Checked against the sheet's own top-tier plans at patch 2.63, the rule gets the most
  * bases right on 243 of 292 jets and the pack (by damage and rounds) on 130 of
@@ -60,8 +68,9 @@ export function packsFor(weapons: readonly PackWeapon[], threshold: number): Rou
 /**
  * The pack the aircraft can hang the most times over, exactly — no spare
  * round, within its load limit, the game's exclusions kept — and how many
- * times; the first of `packs` among those that reach as many. Null where none
- * hangs even once.
+ * times; among those that reach as many, the one that leaves room for the
+ * best air-to-air missiles, then the first of `packs`. Null where none hangs
+ * even once.
  */
 export function bestPack(
   armament: Armament,
@@ -89,15 +98,25 @@ export function bestPack(
     return carriedWithin(armament, load, () => false, true) !== null;
   };
 
-  let best: { pack: Rounds[]; bases: number } | null = null;
+  const missilesBeside = (pack: readonly Rounds[], bases: number): MissileScore => {
+    const load = pack.map((r) => ({ bombId: r.bombId, count: r.count * bases }));
+    const build = buildWithMissiles(armament, load, () => false);
+    return build ? missileScoreOf(build, armament) : { total: 0, ir: 0, rangeM: 0 };
+  };
+
+  let best: { pack: Rounds[]; bases: number; missiles: MissileScore } | null = null;
   for (const pack of packs) {
     const room = Math.min(MAX_BASES, ...pack.map((r) => Math.floor((most.get(r.bombId) ?? 0) / r.count)));
-    if (room <= (best?.bases ?? 0)) continue;
+    if (room < Math.max(1, best?.bases ?? 0)) continue;
     let bases = 0;
     while (bases < room && hangs(pack, bases + 1)) bases++;
-    if (bases > (best?.bases ?? 0)) best = { pack: [...pack], bases };
+    if (bases === 0 || (best && bases < best.bases)) continue;
+    const missiles = missilesBeside(pack, bases);
+    if (!best || bases > best.bases || compareMissiles(missiles, best.missiles) > 0) {
+      best = { pack: [...pack], bases, missiles };
+    }
   }
-  return best;
+  return best && { pack: best.pack, bases: best.bases };
 }
 
 /**

@@ -289,6 +289,7 @@ export const en = {
 
   planner: {
     openInCreator: "Open in the creator",
+    missilesTitle: "Air-to-air missiles that fit on the pylons the bombs leave free",
     basesToHit: "Bases you want to hit",
     recommendedHeading: "Recommended loadout",
     thisLoadout: "This loadout",

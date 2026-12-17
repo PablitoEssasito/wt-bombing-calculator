@@ -280,6 +280,7 @@ export const ru: ClientMessages = {
 
   planner: {
     openInCreator: "Открыть в конструкторе",
+    missilesTitle: "Ракеты «воздух — воздух», которые поместятся на свободных от бомб пилонах",
     basesToHit: "Сколько баз хотите поразить",
     recommendedHeading: "Рекомендуемое вооружение",
     thisLoadout: "Это вооружение",

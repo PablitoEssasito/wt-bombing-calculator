@@ -280,6 +280,7 @@ export const pl: ClientMessages = {
 
   planner: {
     openInCreator: "Otwórz w kreatorze",
+    missilesTitle: "Rakiety powietrze–powietrze, które zmieszczą się na pylonach wolnych od bomb",
     basesToHit: "Ile baz chcesz trafić",
     recommendedHeading: "Polecane uzbrojenie",
     thisLoadout: "To uzbrojenie",

@@ -72,6 +72,40 @@ describe("bestPack", () => {
     expect(bestPack(armament(300), packs, byId)).toEqual({ pack: [{ bombId: "small", count: 3 }], bases: 1 });
   });
 
+  it("between packs that reach as many bases, takes the one that leaves room for missiles", () => {
+    const aim: SlotOption = {
+      name: "aim120",
+      stores: [
+        {
+          store: {
+            name: "AIM-120D",
+            short: "AIM-120D",
+            massKg: 150,
+            kind: "missile",
+            bomb: null,
+            holds: 1,
+            iconType: null,
+            damage: null,
+            missile: { id: "aim-120d", count: 1, ir: false, rangeM: 180000 },
+          },
+          count: 1,
+        },
+      ],
+      iconType: null,
+      machLimit: null,
+    };
+    // 1 big comes first, but it takes the only pylon an AIM-120 hangs on; 2 small don't.
+    const shared: Armament = {
+      ...armament(null),
+      hardpoints: [
+        { index: 1, options: [option("big", "big", 1, 200), aim] },
+        { index: 2, options: [option("small_x2", "small", 2, 100)] },
+      ],
+    };
+    expect(packsFor(WEAPONS, 4)[0]).toEqual([{ bombId: "big", count: 1 }]);
+    expect(bestPack(shared, packsFor(WEAPONS, 4), byId)).toEqual({ pack: [{ bombId: "small", count: 2 }], bases: 1 });
+  });
+
   it("is null where nothing brings a base down", () => {
     expect(bestPack(armament(null), packsFor(WEAPONS, 100), byId)).toBeNull();
   });

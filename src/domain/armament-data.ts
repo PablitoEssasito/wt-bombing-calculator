@@ -17,6 +17,8 @@ export type CompactArmament = {
     b?: [string, number];
     h?: number;
     i?: string;
+    /** An air-to-air missile's row, rounds, heat-seeking (1) or not, launch range in metres. */
+    a?: [string, number, 0 | 1, number];
   }[];
   units: Record<
     string,
@@ -57,6 +59,7 @@ export function decodeArmament(
       holds: raw.h ?? 1,
       iconType: raw.i ?? null,
       damage: damageOf(source.files[index]),
+      ...(raw.a ? { missile: { id: raw.a[0], count: raw.a[1], ir: raw.a[2] === 1, rangeM: raw.a[3] } } : {}),
     };
   };
 

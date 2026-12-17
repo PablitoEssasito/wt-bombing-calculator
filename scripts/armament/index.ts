@@ -539,6 +539,12 @@ function usedByNationsOf(
 async function writePayload(byUnit: Record<string, Armament>) {
   const catalogue = JSON.parse(await readFile(STORES_FILE, "utf8")) as StoreRecord[];
   const byFile = new Map(catalogue.map((s) => [s.file, s]));
+  // Each air-to-air missile's launch range, for the planner to rank them by.
+  const rangeOf = new Map(
+    (JSON.parse(await readFile(ROUNDS_FILE, "utf8")) as Round[]).flatMap((round) =>
+      round.bombId && round.stats.launchRangeM ? [[round.bombId, round.stats.launchRangeM] as const] : [],
+    ),
+  );
 
   const files: string[] = [];
   const indexOf = new Map<string, number>();
@@ -665,6 +671,16 @@ async function writePayload(byUnit: Record<string, Armament>) {
       kg: store.massKg === null ? null : Math.round(store.massKg * 100) / 100,
       k: store.kind,
       ...(store.bomb && store.category && PRICED.has(store.category) ? { b: [store.bomb.id, store.bomb.count] } : {}),
+      ...(store.bomb && store.category === "aam"
+        ? {
+            a: [
+              store.bomb.id,
+              store.bomb.count,
+              store.guidance?.toLowerCase().startsWith("ir") ? 1 : 0,
+              rangeOf.get(store.bomb.id) ?? 0,
+            ],
+          }
+        : {}),
       // One round is the ordinary case and is left implicit.
       ...(store.holds > 1 ? { h: store.holds } : {}),
       ...(store.iconType ? { i: store.iconType } : {}),
