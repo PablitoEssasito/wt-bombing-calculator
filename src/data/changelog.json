@@ -1,5 +1,238 @@
 [
  {
+  "date": "2026-12-18",
+  "gameVersion": "2.63.0.22",
+  "aircraft": {
+   "added": [],
+   "removed": [],
+   "br": [
+    {
+     "id": "usa-f-15c-g-eagle",
+     "name": "F-15C G. Eagle",
+     "nation": "usa",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "usa-f-a-18e",
+     "name": "F/A-18E",
+     "nation": "usa",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "usa-f-15ex",
+     "name": "F-15EX",
+     "nation": "usa",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "germany-ef-2000",
+     "name": "EF-2000",
+     "nation": "germany",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "germany-ef-2000-aesa",
+     "name": "EF-2000 AESA",
+     "nation": "germany",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "ussr-su-30sm",
+     "name": "Su-30SM",
+     "nation": "ussr",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "ussr-su-30sm2",
+     "name": "Su-30SM2",
+     "nation": "ussr",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "britain-typhoon-fgr-4",
+     "name": "Typhoon FGR.4",
+     "nation": "britain",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "britain-typhoon-aesa",
+     "name": "Typhoon AESA",
+     "nation": "britain",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "britain-f-a-18f",
+     "name": "F/A-18F",
+     "nation": "britain",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "japan-su-30mkm",
+     "name": "Su-30MKM",
+     "nation": "japan",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "china-j-10c",
+     "name": "J-10C",
+     "nation": "china",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "china-j-16",
+     "name": "J-16",
+     "nation": "china",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "china-j-15t",
+     "name": "J-15T",
+     "nation": "china",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "italy-f-2000a",
+     "name": "F-2000A",
+     "nation": "italy",
+     "from": 14.7,
+     "to": 15
+    },
+    {
+     "id": "italy-f-2000a-aesa",
+     "name": "F-2000A AESA",
+     "nation": "italy",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "france-rafale-c-f3",
+     "name": "Rafale C F3",
+     "nation": "france",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "france-rafale-m-f3-r",
+     "name": "Rafale M F3-R",
+     "nation": "france",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "sweden-jas39e",
+     "name": "JAS39E",
+     "nation": "sweden",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "israel-f-15ia-ra-am-ii",
+     "name": "F-15IA Ra'am II",
+     "nation": "israel",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "israel-rafale-eg",
+     "name": "Rafale EG",
+     "nation": "israel",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "usa-f-35a",
+     "name": "F-35A",
+     "nation": "usa",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "sweden-f-35a",
+     "name": "F-35A",
+     "nation": "sweden",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "germany-f-35a",
+     "name": "F-35A",
+     "nation": "germany",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "italy-f-35a",
+     "name": "F-35A",
+     "nation": "italy",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "japan-f-35a",
+     "name": "F-35A",
+     "nation": "japan",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "france-f-35a",
+     "name": "F-35A",
+     "nation": "france",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "britain-f-35a",
+     "name": "F-35A",
+     "nation": "britain",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "israel-f-35i",
+     "name": "F-35I",
+     "nation": "israel",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "china-j-35",
+     "name": "J-35",
+     "nation": "china",
+     "from": 15,
+     "to": 15.3
+    },
+    {
+     "id": "ussr-su-35s",
+     "name": "Su-35S",
+     "nation": "ussr",
+     "from": 15,
+     "to": 15.3
+    }
+   ],
+   "loadouts": []
+  },
+  "bombs": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  }
+ },
+ {
   "date": "2026-12-16",
   "gameVersion": "2.63.0.12",
   "aircraft": {
