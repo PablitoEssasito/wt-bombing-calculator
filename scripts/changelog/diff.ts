@@ -26,11 +26,18 @@ const rounded = (value: number | null, field: ChangedField) =>
 const aircraftRef =(a: Aircraft) => ({ id: a.id, name: a.name, nation: a.nation });
 const bombRef = (b: Bomb) => ({ id: b.id, name: b.fullName || b.chartName });
 
+/** The highest BR's move between two imports, or nothing where it stayed (or one of them has no aircraft). */
+function brCapMove(before: Aircraft[], after: Aircraft[]): Pick<ChangelogEntry, "brCap"> {
+  if (before.length === 0 || after.length === 0) return {};
+  const [from, to] = [before, after].map((aircraft) => Math.max(...aircraft.map((a) => a.br)));
+  return from === to ? {} : { brCap: { from, to } };
+}
+
 /**
  * What changed between two imports, keyed by id — or null when nothing did.
  *
- * Only what a player would act on: aircraft and bombs added or removed, a BR
- * moving, a loadout being rewritten, a bomb's damage, TNT or mass changing.
+ * Only what a player would act on: the BR cap moving, aircraft and bombs added
+ * or removed, a BR moving, a loadout being rewritten, a bomb's damage, TNT or mass changing.
  * A loadout is compared whole, schedules and notes included, and reported as
  * rewritten rather than itemised; the aircraft's own page shows what it is now.
  */
@@ -51,6 +58,7 @@ export function diffData(
 
   const entry: ChangelogEntry = {
     ...label,
+    ...brCapMove(before.aircraft, after.aircraft),
     aircraft: {
       added: after.aircraft.filter((a) => !oldAircraft.has(a.id)).map(aircraftRef),
       removed: before.aircraft.filter((a) => !newAircraft.has(a.id)).map(aircraftRef),
@@ -89,6 +97,7 @@ export function diffData(
 }
 
 const isEmpty = (entry: ChangelogEntry) =>
+  !entry.brCap &&
   Object.values(entry.aircraft).every((list) => list.length === 0) &&
   Object.values(entry.bombs).every((list) => list.length === 0);
 
@@ -110,9 +119,12 @@ function mergeById<T extends { id: string }>(older: T[], newer: T[], pick: (o: T
  * first value to its last, and drops out if it ends where it started.
  */
 export function mergeEntries(older: ChangelogEntry, newer: ChangelogEntry): ChangelogEntry | null {
+  const from = (older.brCap ?? newer.brCap)?.from;
+  const to = (newer.brCap ?? older.brCap)?.to;
   const merged: ChangelogEntry = {
     date: older.date,
     gameVersion: older.gameVersion,
+    ...(from !== undefined && to !== undefined && from !== to ? { brCap: { from, to } } : {}),
     aircraft: {
       added: mergeById(older.aircraft.added, newer.aircraft.added),
       removed: mergeById(older.aircraft.removed, newer.aircraft.removed),

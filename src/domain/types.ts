@@ -301,6 +301,8 @@ export type ChangelogEntry = {
   date: string;
   /** The War Thunder patch the data was read at, e.g. "2.59.0.32". */
   gameVersion: string | null;
+  /** The highest Air RB BR of any aircraft, only where the patch moved it. */
+  brCap?: { from: number; to: number };
   aircraft: {
     added: AircraftRef[];
     removed: AircraftRef[];

@@ -109,6 +109,7 @@ async function main() {
   }
   const { aircraft: a, bombs: b } = entry;
   console.log(`Changes since ${since} (patch ${entry.gameVersion ?? "?"}, ${entry.date}):`);
+  if (entry.brCap) console.log(`  BR cap    ${entry.brCap.from.toFixed(1)} → ${entry.brCap.to.toFixed(1)}`);
   console.log(`  aircraft  +${a.added.length} −${a.removed.length}, BR ${a.br.length}, loadouts ${a.loadouts.length}`);
   console.log(`  bombs     +${b.added.length} −${b.removed.length}, values ${b.changed.length}`);
 }

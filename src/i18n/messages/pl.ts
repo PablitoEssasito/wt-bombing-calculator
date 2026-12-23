@@ -428,6 +428,7 @@ export const pl: ClientMessages = {
     patch: "Patch {version}",
     new: "Nowe",
     groups: {
+      brCap: "Maksymalny BR",
       bombValues: "Zmienione wartości uzbrojenia",
       newBombs: "Nowe uzbrojenie",
       bombsRemoved: "Usunięte uzbrojenie",

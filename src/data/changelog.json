@@ -2,6 +2,10 @@
  {
   "date": "2026-12-18",
   "gameVersion": "2.63.0.22",
+  "brCap": {
+   "from": 15,
+   "to": 15.3
+  },
   "aircraft": {
    "added": [],
    "removed": [],
@@ -373,6 +377,10 @@
  {
   "date": "2026-12-11",
   "gameVersion": "2.62.0.34",
+  "brCap": {
+   "from": 14.7,
+   "to": 15
+  },
   "aircraft": {
    "added": [
     {

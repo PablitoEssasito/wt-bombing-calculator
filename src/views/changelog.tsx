@@ -68,7 +68,7 @@ export function ChangelogView({ locale }: { locale: Locale }) {
 }
 
 function Entry({ entry, locale, m }: { entry: ChangelogEntry; locale: Locale; m: Messages }) {
-  const { aircraft, bombs } = entry;
+  const { aircraft, bombs, brCap } = entry;
   const groups = m.changelog.groups;
 
   return (
@@ -80,6 +80,14 @@ function Entry({ entry, locale, m }: { entry: ChangelogEntry; locale: Locale; m:
         <NewTag entryKey={changelogKey(entry)} />
         <span className="nums text-sm font-normal text-ink-faint">{formatDay(locale, entry.date)}</span>
       </h2>
+
+      {brCap ? (
+        <Group title={groups.brCap}>
+          <p className="nums text-ink">
+            {brCap.from.toFixed(1)} → {brCap.to.toFixed(1)}
+          </p>
+        </Group>
+      ) : null}
 
       {bombs.changed.length > 0 ? (
         <Group title={groups.bombValues} count={bombs.changed.length}>
@@ -152,11 +160,11 @@ function Entry({ entry, locale, m }: { entry: ChangelogEntry; locale: Locale; m:
   );
 }
 
-function Group({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
+function Group({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
       <h3 className="text-xs uppercase tracking-wider text-accent">
-        {title} <span className="nums text-ink-faint">{count}</span>
+        {title} {count === undefined ? null : <span className="nums text-ink-faint">{count}</span>}
       </h3>
       {children}
     </div>

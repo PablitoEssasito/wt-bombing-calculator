@@ -65,6 +65,16 @@ describe("diffData", () => {
     expect(entry?.aircraft.loadouts).toEqual([{ id: "usa-a", name: "A", nation: "usa" }]);
   });
 
+  it("tells when the highest BR in the game moves", () => {
+    const at = (br: number) => ({ aircraft: [plane({}), plane({ id: "usa-top", br })], bombs: [] });
+    expect(diffData(at(15), at(15.3), label)?.brCap).toEqual({ from: 15, to: 15.3 });
+  });
+
+  it("says nothing of the BR cap when only aircraft below it move", () => {
+    const at = (br: number) => ({ aircraft: [plane({ br }), plane({ id: "usa-top", br: 15 })], bombs: [] });
+    expect(diffData(at(4.3), at(4.7), label)).not.toHaveProperty("brCap");
+  });
+
   it("lists added bombs and the values that changed on existing ones", () => {
     const entry = diffData(
       { aircraft: [], bombs: [bomb({ id: "g-p-1000-e", fullName: "1000 lb G.P. Mk.I", damageValue: 3800 })] },
@@ -137,6 +147,13 @@ describe("mergeEntries", () => {
   it("reads a value changed twice from its first to its last", () => {
     const merged = mergeEntries(entry({ damage: [3800, 3000] }), entry({ damage: [3000, 2906] }));
     expect(merged?.bombs.changed[0].fields).toEqual([{ field: "damageValue", from: 3800, to: 2906 }]);
+  });
+
+  it("keeps the BR cap's move from its first value to its last", () => {
+    const [up, further] = [entry({ br: [{ from: 14.7, to: 15 }] }), entry({ br: [{ from: 15, to: 15.3 }] })];
+    expect(mergeEntries(up, further)?.brCap).toEqual({ from: 14.7, to: 15.3 });
+    expect(mergeEntries(up, entry({ damage: [3800, 2906] }))?.brCap).toEqual({ from: 14.7, to: 15 });
+    expect(mergeEntries(entry({ damage: [3800, 2906] }), up)?.brCap).toEqual({ from: 14.7, to: 15 });
   });
 
   it("drops a change that ends where it started", () => {

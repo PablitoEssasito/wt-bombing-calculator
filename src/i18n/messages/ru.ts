@@ -428,6 +428,7 @@ export const ru: ClientMessages = {
     patch: "Патч {version}",
     new: "Новое",
     groups: {
+      brCap: "Максимальный БР",
       bombValues: "Изменены характеристики вооружения",
       newBombs: "Новое вооружение",
       bombsRemoved: "Удалённое вооружение",

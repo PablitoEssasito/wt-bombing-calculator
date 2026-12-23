@@ -420,6 +420,7 @@ export const en = {
     patch: "Patch {version}",
     new: "New",
     groups: {
+      brCap: "BR cap",
       bombValues: "Weapon figures changed",
       newBombs: "New weapons",
       bombsRemoved: "Weapons removed",
