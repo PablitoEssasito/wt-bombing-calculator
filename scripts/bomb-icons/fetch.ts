@@ -3,21 +3,26 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { dragOf } from "../armament/stats";
+import { fetchFile } from "../shared/fetch-file";
 import { API_BASE, ICON_DIR, OUT_ICONS_DIR, RAW_BASE, WEAPON_DIRS, WEAPONS_PATH } from "./config";
 import type { WeaponDef } from "./match";
 
 const CACHE_DIR = path.join(process.cwd(), ".cache", "weapon-defs");
 
 async function listDir(dir: string): Promise<string[]> {
-  const response = await fetch(`${API_BASE}/${WEAPONS_PATH}/${dir}`);
-  if (!response.ok) throw new Error(`Listing ${dir}: HTTP ${response.status}`);
-  const entries = (await response.json()) as { name: string }[];
+  // Anonymous calls share a small hourly limit, which CI runners often hit.
+  const token = process.env.GITHUB_TOKEN;
+  const listing = await fetchFile(`${API_BASE}/${WEAPONS_PATH}/${dir}`, {
+    headers: token ? { authorization: `Bearer ${token}` } : {},
+  });
+  if (!listing) throw new Error(`Listing ${dir}: HTTP 404`);
+  const entries = JSON.parse(listing.toString("utf8")) as { name: string }[];
   return entries.map((e) => `${dir}/${e.name}`);
 }
 
 async function fetchRaw(relativePath: string): Promise<string | null> {
-  const response = await fetch(`${RAW_BASE}/${WEAPONS_PATH}/${relativePath}`);
-  return response.ok ? response.text() : null;
+  const file = await fetchFile(`${RAW_BASE}/${WEAPONS_PATH}/${relativePath}`);
+  return file ? file.toString("utf8") : null;
 }
 
 type Json = Record<string, unknown>;
@@ -106,9 +111,7 @@ export async function fetchWeaponDefs(useCache: boolean): Promise<WeaponDef[]> {
 
 /** Downloads one icon from the game's own UI atlas, as-is (no resizing needed — it's 100x100 already). */
 export async function fetchIconPng(iconType: string): Promise<Buffer | null> {
-  const response = await fetch(`${RAW_BASE}/${ICON_DIR}/${iconType}.png`);
-  if (!response.ok) return null;
-  return Buffer.from(await response.arrayBuffer());
+  return fetchFile(`${RAW_BASE}/${ICON_DIR}/${iconType}.png`);
 }
 
 /** What the atlas was found to have or lack, by icon name — so a run from the cache asks none of it again. */
@@ -121,15 +124,12 @@ export async function iconExists(iconType: string, useCache: boolean): Promise<b
   if (existsSync(path.join(OUT_ICONS_DIR, `${iconType}.webp`))) return true;
   atlas ??= existsSync(ATLAS_CACHE) ? (JSON.parse(await readFile(ATLAS_CACHE, "utf8")) as Record<string, boolean>) : {};
   if (useCache && iconType in atlas) return atlas[iconType];
-  const response = await fetch(`${RAW_BASE}/${ICON_DIR}/${iconType}.png`, { method: "HEAD" });
   // Only a plain yes or no is remembered: a rate limit or a server error is
-  // not the atlas lacking the icon.
-  if (response.ok || response.status === 404) {
-    atlas[iconType] = response.ok;
-    await mkdir(CACHE_DIR, { recursive: true });
-    await writeFile(ATLAS_CACHE, JSON.stringify(atlas));
-  }
-  return response.ok;
+  // not the atlas lacking the icon, and throws.
+  atlas[iconType] = (await fetchFile(`${RAW_BASE}/${ICON_DIR}/${iconType}.png`, { method: "HEAD" })) !== null;
+  await mkdir(CACHE_DIR, { recursive: true });
+  await writeFile(ATLAS_CACHE, JSON.stringify(atlas));
+  return atlas[iconType];
 }
 
 /**

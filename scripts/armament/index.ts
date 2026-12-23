@@ -10,6 +10,7 @@ import type { Aircraft, Bomb, LoadoutItem, LoadoutOption, Schedule } from "../..
 import { carriedWithin, variantOf } from "../../src/domain/loadout";
 import { shortfallOf } from "../../src/domain/schedule";
 import { downloadIcons } from "../bomb-icons/fetch";
+import { fetchFile } from "../shared/fetch-file";
 import { loadWpcost } from "../shared/wpcost";
 import { parseArmament, presetPath, type Armament } from "./parse";
 import { rebindPlans } from "./rebind";
@@ -74,10 +75,10 @@ const useCache = process.argv.includes("--cache");
 type UnitFiles = { fm: Record<string, unknown>; presets: Record<string, Record<string, unknown>> };
 
 async function getJson(relativePath: string): Promise<Record<string, unknown> | null> {
-  const response = await fetch(`${RAW}/${relativePath}`);
-  if (!response.ok) return null;
+  const file = await fetchFile(`${RAW}/${relativePath}`);
+  if (!file) return null;
   try {
-    return (await response.json()) as Record<string, unknown>;
+    return JSON.parse(file.toString("utf8")) as Record<string, unknown>;
   } catch {
     return null;
   }

@@ -4,6 +4,7 @@ import path from "node:path";
 import { buildModel, readCurve, zoneDamage, type BaseDamageModel } from "../../src/domain/base-damage";
 import type { Bomb, WeaponStats } from "../../src/domain/types";
 import { normalizeBombName, slugifyBomb } from "../etl/aliases";
+import { fetchFile } from "../shared/fetch-file";
 import { loadWpcost, WEAPON_PREFIXES, type Wpcost, type WpcostWeapon } from "../shared/wpcost";
 import { mostCommon, sheetView } from "./reconcile";
 import { armourPiercingOf, dragOf, explosivesOf, guidanceOf, payloadOf, statsOf, tntOf, type Category, type Explosives } from "./stats";
@@ -117,9 +118,9 @@ async function weaponNames(
   if (useCache && existsSync(LANG_CACHE)) {
     csv = await readFile(LANG_CACHE, "utf8");
   } else {
-    const response = await fetch(LANG_CSV);
-    if (!response.ok) throw new Error(`weapon names: HTTP ${response.status}`);
-    csv = await response.text();
+    const file = await fetchFile(LANG_CSV);
+    if (!file) throw new Error("weapon names: HTTP 404");
+    csv = file.toString("utf8");
     await writeFile(LANG_CACHE, csv, "utf8");
   }
 
@@ -638,9 +639,9 @@ export type Round = {
 async function loadDamageModelFile(name: string, useCache: boolean): Promise<Record<string, unknown>> {
   const cachePath = path.join(DAMAGE_MODEL_DIR, `${name}.json`);
   if (useCache && existsSync(cachePath)) return JSON.parse(await readFile(cachePath, "utf8"));
-  const response = await fetch(`${RAW}/damage_model/${name}.blkx`);
-  if (!response.ok) throw new Error(`damage_model/${name}: HTTP ${response.status}`);
-  const body = (await response.json()) as Record<string, unknown>;
+  const file = await fetchFile(`${RAW}/damage_model/${name}.blkx`);
+  if (!file) throw new Error(`damage_model/${name}: HTTP 404`);
+  const body = JSON.parse(file.toString("utf8")) as Record<string, unknown>;
   await mkdir(DAMAGE_MODEL_DIR, { recursive: true });
   await writeFile(cachePath, JSON.stringify(body), "utf8");
   return body;
@@ -725,10 +726,10 @@ async function main() {
       return;
     }
     const url = `${RAW}/${storePath(reference)}`;
-    const response = await fetch(url);
-    if (!response.ok) return void missing.push(`${url} (HTTP ${response.status})`);
+    const fetched = await fetchFile(url);
+    if (!fetched) return void missing.push(`${url} (HTTP 404)`);
     try {
-      const body = (await response.json()) as Record<string, unknown>;
+      const body = JSON.parse(fetched.toString("utf8")) as Record<string, unknown>;
       await writeFile(cachePath, JSON.stringify(body), "utf8");
       bodies.set(file, body);
     } catch {
