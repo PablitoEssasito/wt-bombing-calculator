@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fetchFile } from "../shared/fetch-file";
 import { csvUrl } from "./config";
 
 const CACHE_DIR = path.join(process.cwd(), ".cache", "sheet");
@@ -21,11 +22,9 @@ export async function fetchTab(gid: string, useCache: boolean): Promise<string> 
     }
   }
 
-  const response = await fetch(csvUrl(gid));
-  if (!response.ok) {
-    throw new Error(`Failed to fetch tab ${gid}: HTTP ${response.status}`);
-  }
-  const text = await response.text();
+  const file = await fetchFile(csvUrl(gid));
+  if (!file) throw new Error(`Failed to fetch tab ${gid}: HTTP 404`);
+  const text = file.toString("utf8");
   if (text.trimStart().startsWith("<")) {
     throw new Error(`Tab ${gid} returned HTML, not CSV — the sheet may no longer be public`);
   }

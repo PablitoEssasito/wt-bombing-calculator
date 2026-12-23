@@ -4,6 +4,7 @@ import path from "node:path";
 import { bombsNeeded } from "../../src/domain/base-hp";
 import { BASE_BLEED, BASE_HP_BRACKETS, BASE_HP_TIERS, THREE_BASE_HP } from "../../src/domain/constants";
 import type { Bomb } from "../../src/domain/types";
+import { fetchFile } from "../shared/fetch-file";
 import { fireOf, hpBands, levelOfBr, type HpBand } from "./parse";
 
 /**
@@ -37,9 +38,9 @@ const useCache = process.argv.includes("--cache");
 async function loadTemplate(file: string): Promise<Record<string, unknown>> {
   const cached = path.join(CACHE_DIR, path.basename(file).replace(/\.blkx$/, ".json"));
   if (useCache && existsSync(cached)) return JSON.parse(await readFile(cached, "utf8"));
-  const response = await fetch(`${RAW}/${file}`);
-  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
-  const body = (await response.json()) as Record<string, unknown>;
+  const template = await fetchFile(`${RAW}/${file}`);
+  if (!template) throw new Error(`${file}: HTTP 404`);
+  const body = JSON.parse(template.toString("utf8")) as Record<string, unknown>;
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(cached, JSON.stringify(body), "utf8");
   return body;

@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import type { Aircraft, Meta } from "../../src/domain/types";
+import { fetchFile } from "../shared/fetch-file";
 import { loadLangCsv } from "../shared/lang";
 import { loadWpcost } from "../shared/wpcost";
 import { langColumns, parseLangCsv } from "../localize/parse";
@@ -41,9 +42,9 @@ const useCache = process.argv.includes("--cache");
 async function loadUnits(): Promise<WikiUnit[]> {
   if (useCache && existsSync(CACHE)) return parseUnitList(await readFile(CACHE, "utf8"));
 
-  const response = await fetch(WIKI_INDEX, { headers: { "user-agent": "Mozilla/5.0" } });
-  if (!response.ok) throw new Error(`Wiki index: HTTP ${response.status}`);
-  const html = await response.text();
+  const file = await fetchFile(WIKI_INDEX, { headers: { "user-agent": "Mozilla/5.0" } });
+  if (!file) throw new Error("Wiki index: HTTP 404");
+  const html = file.toString("utf8");
 
   await mkdir(path.dirname(CACHE), { recursive: true });
   await writeFile(CACHE, html, "utf8");
@@ -60,9 +61,8 @@ async function loadUnits(): Promise<WikiUnit[]> {
  * size by two thirds or more.
  */
 async function fetchAsWebp(url: string, outFile: string): Promise<boolean> {
-  const response = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" } });
-  if (!response.ok) return false;
-  const source = Buffer.from(await response.arrayBuffer());
+  const source = await fetchFile(url, { headers: { "user-agent": "Mozilla/5.0" } });
+  if (!source) return false;
   await sharp(source).webp({ quality: 95 }).toFile(outFile);
   return true;
 }

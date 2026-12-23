@@ -1,6 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { fetchFile } from "../shared/fetch-file";
 
 /** The game's own UI icon atlas — same source scripts/bomb-icons/config.ts pulls weapon icons from. */
 const RAW_BASE =
@@ -9,9 +10,8 @@ const RAW_BASE =
 const OUT_DIR = path.join(process.cwd(), "public", "icons");
 
 async function fetchIcon(iconType: string, name: string) {
-  const response = await fetch(`${RAW_BASE}/${iconType}.png`);
-  if (!response.ok) throw new Error(`Fetching ${iconType}: HTTP ${response.status}`);
-  const png = Buffer.from(await response.arrayBuffer());
+  const png = await fetchFile(`${RAW_BASE}/${iconType}.png`);
+  if (!png) throw new Error(`Fetching ${iconType}: HTTP 404`);
   await sharp(png).webp({ quality: 95 }).toFile(path.join(OUT_DIR, `${name}.webp`));
   console.log(`Wrote public/icons/${name}.webp`);
 }

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ChangelogEntry, Meta } from "../../src/domain/types";
+import { fetchFile } from "../shared/fetch-file";
 import { diffData, mergeEntries, type DataSnapshot } from "./diff";
 
 /**
@@ -35,12 +36,12 @@ async function releaseDate(version: string): Promise<string | null> {
   try {
     // Anonymous calls share a small hourly limit, which CI runners often hit.
     const token = process.env.GITHUB_TOKEN;
-    const response = await fetch(VERSION_COMMITS_URL, {
+    const file = await fetchFile(VERSION_COMMITS_URL, {
       headers: token ? { authorization: `Bearer ${token}` } : {},
     });
-    if (!response.ok) return null;
+    if (!file) return null;
     type Commit = { commit: { message: string; committer: { date: string } } };
-    const commits = (await response.json()) as Commit[];
+    const commits = JSON.parse(file.toString("utf8")) as Commit[];
     const commit = commits.find((c) => c.commit.message.trim().split(/\s/)[0] === version);
     return commit ? commit.commit.committer.date.slice(0, 10) : null;
   } catch {
@@ -51,8 +52,8 @@ async function releaseDate(version: string): Promise<string | null> {
 async function gameVersion(): Promise<string | null> {
   if (versionFlag >= 0) return process.argv[versionFlag + 1];
   try {
-    const response = await fetch(VERSION_URL);
-    return response.ok ? (await response.text()).trim() : null;
+    const file = await fetchFile(VERSION_URL);
+    return file ? file.toString("utf8").trim() : null;
   } catch {
     return null;
   }

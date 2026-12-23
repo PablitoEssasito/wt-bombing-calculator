@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fetchFile } from "../shared/fetch-file";
 import { SHEET_ID } from "./config";
 
 const CACHE_DIR = path.join(process.cwd(), ".cache", "notes");
@@ -24,16 +25,13 @@ async function fetchGrid(title: string, key: string, useCache: boolean): Promise
   }
 
   const url =
-    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?key=${key}` +
-    `&includeGridData=true&ranges=${encodeURIComponent(title)}` +
+    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}` +
+    `?includeGridData=true&ranges=${encodeURIComponent(title)}` +
     `&fields=sheets(data(rowData(values(formattedValue,note))))`;
 
-  const response = await fetch(url);
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Sheets API ${response.status} for ${title}: ${detail.slice(0, 200)}`);
-  }
-  const body = await response.json();
+  const file = await fetchFile(url, { headers: { "x-goog-api-key": key } });
+  if (!file) throw new Error(`Sheets API 404 for ${title}`);
+  const body = JSON.parse(file.toString("utf8"));
   const rows: ApiRow[] = body.sheets?.[0]?.data?.[0]?.rowData ?? [];
 
   await mkdir(CACHE_DIR, { recursive: true });
@@ -44,11 +42,11 @@ async function fetchGrid(title: string, key: string, useCache: boolean): Promise
 /** Tab titles carry flag emoji, so the gid is mapped to a title rather than guessed. */
 export async function fetchSheetTitles(key: string): Promise<Map<string, string>> {
   const url =
-    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?key=${key}` +
-    `&fields=sheets.properties(sheetId,title)`;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Sheets API ${response.status} while listing tabs`);
-  const body = await response.json();
+    `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}` +
+    `?fields=sheets.properties(sheetId,title)`;
+  const file = await fetchFile(url, { headers: { "x-goog-api-key": key } });
+  if (!file) throw new Error("Sheets API 404 while listing tabs");
+  const body = JSON.parse(file.toString("utf8"));
   return new Map(
     (body.sheets ?? []).map((s: { properties: { sheetId: number; title: string } }) => [
       String(s.properties.sheetId),

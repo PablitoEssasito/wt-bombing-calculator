@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { UnitCost } from "../battle-ratings/parse";
+import { fetchFile } from "./fetch-file";
 
 /**
  * The game's own price list, `char.vromfs.bin_u/config/wpcost.blkx`, cut down to
@@ -81,9 +82,9 @@ export const WEAPON_PREFIXES = ["bombguns", "rocketguns", "containers", "torpedo
 const isStore = (key: string) => WEAPON_PREFIXES.some((prefix) => key.startsWith(`${prefix}_`));
 
 export async function fetchConfig(file: string): Promise<Record<string, unknown>> {
-  const response = await fetch(`${DATAMINE_CONFIG}/${file}`);
-  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
-  return (await response.json()) as Record<string, unknown>;
+  const config = await fetchFile(`${DATAMINE_CONFIG}/${file}`);
+  if (!config) throw new Error(`${file}: HTTP 404`);
+  return JSON.parse(config.toString("utf8")) as Record<string, unknown>;
 }
 
 type RawWeapon = {
