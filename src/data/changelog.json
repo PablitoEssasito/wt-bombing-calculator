@@ -1,5 +1,77 @@
 [
  {
+  "date": "2026-12-24",
+  "gameVersion": "2.63.0.42",
+  "aircraft": {
+   "added": [],
+   "removed": [],
+   "br": [
+    {
+     "id": "usa-f-a-18e",
+     "name": "F/A-18E",
+     "nation": "usa",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "germany-ef-2000",
+     "name": "EF-2000",
+     "nation": "germany",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "ussr-su-30sm",
+     "name": "Su-30SM",
+     "nation": "ussr",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "britain-typhoon-fgr-4",
+     "name": "Typhoon FGR.4",
+     "nation": "britain",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "britain-f-a-18f",
+     "name": "F/A-18F",
+     "nation": "britain",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "japan-su-30mkm",
+     "name": "Su-30MKM",
+     "nation": "japan",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "china-j-10c",
+     "name": "J-10C",
+     "nation": "china",
+     "from": 15,
+     "to": 14.7
+    },
+    {
+     "id": "italy-f-2000a",
+     "name": "F-2000A",
+     "nation": "italy",
+     "from": 15,
+     "to": 14.7
+    }
+   ],
+   "loadouts": []
+  },
+  "bombs": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  }
+ },
+ {
   "date": "2026-12-18",
   "gameVersion": "2.63.0.22",
   "brCap": {
