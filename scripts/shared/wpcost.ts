@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { UnitCost } from "../battle-ratings/parse";
+import { brModsOf, type UnitCost } from "../battle-ratings/parse";
 import { datamineFile } from "./datamine";
 
 /**
@@ -16,7 +16,7 @@ import { datamineFile } from "./datamine";
  */
 const CACHE = path.join(process.cwd(), ".cache", "wpcost-slim.json");
 /** Bumped whenever the cached shape changes, so a stale cache is pulled again. */
-const VERSION = 7;
+const VERSION = 8;
 
 export type WpcostWeapon = {
   /**
@@ -129,7 +129,10 @@ export async function loadWpcost(useCache: boolean): Promise<Wpcost> {
     const fields = Object.entries(value).filter(
       ([key]) => key.startsWith("economicRank") || UNIT_FIELDS.includes(key),
     );
-    if (fields.some(([key]) => key.startsWith("economicRank"))) units[unit] = Object.fromEntries(fields);
+    const brMods = brModsOf((value as { modifications?: Parameters<typeof brModsOf>[0] }).modifications);
+    if (fields.some(([key]) => key.startsWith("economicRank"))) {
+      units[unit] = { ...Object.fromEntries(fields), ...(brMods ? { brMods } : {}) };
+    }
     const isAir = (value as { unitMoveType?: string }).unitMoveType === "air";
 
     for (const [key, raw] of Object.entries((value as { weapons?: Record<string, RawWeapon> }).weapons ?? {})) {

@@ -23,6 +23,10 @@ describe("unseenChanges", () => {
   it("flags them all when the last one seen has dropped off the list", () => {
     expect(unseenChanges(changes, "2.50.0.1|2025-01-01")).toHaveLength(3);
   });
+
+  it("flags nothing older than the last one seen, once a correction took that entry out", () => {
+    expect(unseenChanges(changes, "2.59.0.40|2026-10-05")).toEqual([]);
+  });
 });
 
 describe("favoritesTouched", () => {

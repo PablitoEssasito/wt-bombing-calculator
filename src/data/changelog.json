@@ -1,77 +1,5 @@
 [
  {
-  "date": "2026-12-24",
-  "gameVersion": "2.63.0.42",
-  "aircraft": {
-   "added": [],
-   "removed": [],
-   "br": [
-    {
-     "id": "usa-f-a-18e",
-     "name": "F/A-18E",
-     "nation": "usa",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "germany-ef-2000",
-     "name": "EF-2000",
-     "nation": "germany",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "ussr-su-30sm",
-     "name": "Su-30SM",
-     "nation": "ussr",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "britain-typhoon-fgr-4",
-     "name": "Typhoon FGR.4",
-     "nation": "britain",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "britain-f-a-18f",
-     "name": "F/A-18F",
-     "nation": "britain",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "japan-su-30mkm",
-     "name": "Su-30MKM",
-     "nation": "japan",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "china-j-10c",
-     "name": "J-10C",
-     "nation": "china",
-     "from": 15,
-     "to": 14.7
-    },
-    {
-     "id": "italy-f-2000a",
-     "name": "F-2000A",
-     "nation": "italy",
-     "from": 15,
-     "to": 14.7
-    }
-   ],
-   "loadouts": []
-  },
-  "bombs": {
-   "added": [],
-   "removed": [],
-   "changed": []
-  }
- },
- {
   "date": "2026-12-18",
   "gameVersion": "2.63.0.22",
   "brCap": {
@@ -93,8 +21,8 @@
      "id": "usa-f-a-18e",
      "name": "F/A-18E",
      "nation": "usa",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "usa-f-15ex",
@@ -107,8 +35,8 @@
      "id": "germany-ef-2000",
      "name": "EF-2000",
      "nation": "germany",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "germany-ef-2000-aesa",
@@ -121,8 +49,8 @@
      "id": "ussr-su-30sm",
      "name": "Su-30SM",
      "nation": "ussr",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "ussr-su-30sm2",
@@ -135,8 +63,8 @@
      "id": "britain-typhoon-fgr-4",
      "name": "Typhoon FGR.4",
      "nation": "britain",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "britain-typhoon-aesa",
@@ -149,22 +77,22 @@
      "id": "britain-f-a-18f",
      "name": "F/A-18F",
      "nation": "britain",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "japan-su-30mkm",
      "name": "Su-30MKM",
      "nation": "japan",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "china-j-10c",
      "name": "J-10C",
      "nation": "china",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "china-j-16",
@@ -184,8 +112,8 @@
      "id": "italy-f-2000a",
      "name": "F-2000A",
      "nation": "italy",
-     "from": 14.7,
-     "to": 15
+     "from": 15,
+     "to": 15.3
     },
     {
      "id": "italy-f-2000a-aesa",
@@ -615,11 +543,11 @@
    ],
    "br": [
     {
-     "id": "usa-a-10a",
-     "name": "A-10A",
+     "id": "usa-f3h-2",
+     "name": "F3H-2",
      "nation": "usa",
-     "from": 10.3,
-     "to": 9
+     "from": 9,
+     "to": 9.3
     },
     {
      "id": "usa-f-15c-msip-ii",
@@ -654,7 +582,7 @@
      "name": "F/A-18E",
      "nation": "usa",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "germany-do-335-a-1",
@@ -671,6 +599,13 @@
      "to": 5
     },
     {
+     "id": "germany-f-5e",
+     "name": "F-5E",
+     "nation": "germany",
+     "from": 11,
+     "to": 11.7
+    },
+    {
      "id": "germany-mig-23mf",
      "name": "MiG-23MF",
      "nation": "germany",
@@ -685,18 +620,11 @@
      "to": 13.3
     },
     {
-     "id": "germany-mig-29",
-     "name": "MiG-29",
-     "nation": "germany",
-     "from": 12.7,
-     "to": 12.3
-    },
-    {
      "id": "germany-ef-2000",
      "name": "EF-2000",
      "nation": "germany",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "germany-ef-2000-aesa",
@@ -706,6 +634,20 @@
      "to": 15
     },
     {
+     "id": "ussr-yak-130",
+     "name": "Yak-130",
+     "nation": "ussr",
+     "from": 9,
+     "to": 10.3
+    },
+    {
+     "id": "ussr-j-22m1a",
+     "name": "J-22M1A",
+     "nation": "ussr",
+     "from": 9,
+     "to": 11.3
+    },
+    {
      "id": "ussr-mig-23m",
      "name": "MiG-23M",
      "nation": "ussr",
@@ -713,18 +655,32 @@
      "to": 10.7
     },
     {
+     "id": "ussr-mig-23mld",
+     "name": "MiG-23MLD",
+     "nation": "ussr",
+     "from": 11.7,
+     "to": 12
+    },
+    {
+     "id": "ussr-su-39",
+     "name": "Su-39",
+     "nation": "ussr",
+     "from": 11.3,
+     "to": 12.7
+    },
+    {
+     "id": "ussr-yak-141",
+     "name": "Yak-141",
+     "nation": "ussr",
+     "from": 12.7,
+     "to": 13.3
+    },
+    {
      "id": "ussr-mig-29kr",
      "name": "MiG-29KR",
      "nation": "ussr",
      "from": 13.7,
      "to": 14
-    },
-    {
-     "id": "ussr-mig-29-9-12",
-     "name": "MiG-29 (9-12)",
-     "nation": "ussr",
-     "from": 12.7,
-     "to": 12.3
     },
     {
      "id": "ussr-mig-29smt",
@@ -739,13 +695,6 @@
      "nation": "ussr",
      "from": 13.7,
      "to": 14
-    },
-    {
-     "id": "ussr-su-25sm3",
-     "name": "Su-25SM3",
-     "nation": "ussr",
-     "from": 11.7,
-     "to": 10.7
     },
     {
      "id": "ussr-su-34",
@@ -773,7 +722,7 @@
      "name": "Su-30SM",
      "nation": "ussr",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "ussr-su-30sm2",
@@ -787,14 +736,14 @@
      "name": "Buccaneer 2B",
      "nation": "britain",
      "from": 10.7,
-     "to": 9.7
+     "to": 10.3
     },
     {
      "id": "britain-typhoon-fgr-4",
      "name": "Typhoon FGR.4",
      "nation": "britain",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "britain-typhoon-aesa",
@@ -808,7 +757,7 @@
      "name": "F/A-18F",
      "nation": "britain",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "japan-f-15j-m",
@@ -832,11 +781,18 @@
      "to": 13.7
     },
     {
+     "id": "japan-f-2a-adtw",
+     "name": "F-2A ADTW",
+     "nation": "japan",
+     "from": 13,
+     "to": 14
+    },
+    {
      "id": "japan-su-30mkm",
      "name": "Su-30MKM",
      "nation": "japan",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "china-a-5c",
@@ -885,7 +841,7 @@
      "name": "J-10C",
      "nation": "china",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "china-j-16",
@@ -909,25 +865,18 @@
      "to": 10.7
     },
     {
-     "id": "italy-mig-29",
-     "name": "MiG-29",
-     "nation": "italy",
-     "from": 12.7,
-     "to": 12.3
-    },
-    {
      "id": "italy-mig-29-sniper",
      "name": "MiG-29 Sniper",
      "nation": "italy",
      "from": 12.7,
-     "to": 12.3
+     "to": 13
     },
     {
      "id": "italy-f-2000a",
      "name": "F-2000A",
      "nation": "italy",
      "from": 14.3,
-     "to": 14.7
+     "to": 15
     },
     {
      "id": "italy-f-2000a-aesa",
@@ -958,11 +907,11 @@
      "to": 15
     },
     {
-     "id": "sweden-saab-f-35",
-     "name": "Saab F-35",
+     "id": "sweden-jas39a",
+     "name": "JAS39A",
      "nation": "sweden",
-     "from": 10.3,
-     "to": 9.7
+     "from": 13,
+     "to": 13.7
     },
     {
      "id": "sweden-jas39e",
@@ -1004,7 +953,7 @@
      "name": "F-16I Sufa",
      "nation": "israel",
      "from": 13.7,
-     "to": 14
+     "to": 14.3
     },
     {
      "id": "israel-f-15i-ra-am",
@@ -1736,175 +1685,11 @@
  },
  {
   "date": "2026-09-24",
-  "gameVersion": "2.59.0.33",
-  "aircraft": {
-   "added": [],
-   "removed": [],
-   "br": [
-    {
-     "id": "usa-p-47d-28",
-     "name": "P-47D-28",
-     "nation": "usa",
-     "from": 5,
-     "to": 4.7
-    },
-    {
-     "id": "usa-pbm-5a",
-     "name": "PBM-5A",
-     "nation": "usa",
-     "from": 3.7,
-     "to": 3.3
-    },
-    {
-     "id": "usa-f-104c",
-     "name": "F-104C",
-     "nation": "usa",
-     "from": 9.3,
-     "to": 9.7
-    },
-    {
-     "id": "germany-hunter-f-58a",
-     "name": "Hunter F.58A",
-     "nation": "germany",
-     "from": 10,
-     "to": 9.3
-    },
-    {
-     "id": "germany-mig-21bis-sau",
-     "name": "MiG-21bis-SAU",
-     "nation": "germany",
-     "from": 11.3,
-     "to": 11
-    },
-    {
-     "id": "ussr-pe-3-e",
-     "name": "Pe-3 (e)",
-     "nation": "ussr",
-     "from": 2.3,
-     "to": 2
-    },
-    {
-     "id": "ussr-yer-2-m-105r",
-     "name": "Yer-2 (M-105R)",
-     "nation": "ussr",
-     "from": 3.7,
-     "to": 3.3
-    },
-    {
-     "id": "ussr-tis-ma",
-     "name": "TIS MA",
-     "nation": "ussr",
-     "from": 4.3,
-     "to": 4
-    },
-    {
-     "id": "britain-sea-harrier-frs",
-     "name": "Sea Harrier FRS",
-     "nation": "britain",
-     "from": 10.7,
-     "to": 11
-    },
-    {
-     "id": "britain-typhoon-aesa",
-     "name": "Typhoon AESA",
-     "nation": "britain",
-     "from": 14.3,
-     "to": 14.7
-    },
-    {
-     "id": "britain-f-a-18f",
-     "name": "F/A-18F",
-     "nation": "britain",
-     "from": 14.7,
-     "to": 14.3
-    },
-    {
-     "id": "japan-a-7e",
-     "name": "A-7E",
-     "nation": "japan",
-     "from": 10.7,
-     "to": 10.3
-    },
-    {
-     "id": "japan-f-15j",
-     "name": "F-15J",
-     "nation": "japan",
-     "from": 13,
-     "to": 12.7
-    },
-    {
-     "id": "italy-tornado-ids-95",
-     "name": "Tornado IDS'95",
-     "nation": "italy",
-     "from": 11.7,
-     "to": 11.3
-    },
-    {
-     "id": "france-potez-633",
-     "name": "Potez 633",
-     "nation": "france",
-     "from": 1.7,
-     "to": 1.3
-    },
-    {
-     "id": "france-pb4y-2",
-     "name": "PB4Y-2",
-     "nation": "france",
-     "from": 5,
-     "to": 4.7
-    },
-    {
-     "id": "france-vautour-iia-idf",
-     "name": "Vautour IIA IDF",
-     "nation": "france",
-     "from": 9,
-     "to": 8.7
-    },
-    {
-     "id": "france-f-16a-2",
-     "name": "F-16A",
-     "nation": "france",
-     "from": 12.3,
-     "to": 12.7
-    },
-    {
-     "id": "israel-netz-mod",
-     "name": "Netz (Mod)",
-     "nation": "israel",
-     "from": 12.7,
-     "to": 12.3
-    },
-    {
-     "id": "israel-kfir-c-10",
-     "name": "Kfir C.10",
-     "nation": "israel",
-     "from": 13,
-     "to": 13.3
-    }
-   ],
-   "loadouts": []
-  },
-  "bombs": {
-   "added": [],
-   "removed": [],
-   "changed": []
-  }
- },
- {
-  "date": "2026-09-24",
   "gameVersion": "2.59.0.32",
   "aircraft": {
    "added": [],
    "removed": [],
-   "br": [
-    {
-     "id": "japan-f-1",
-     "name": "F-1",
-     "nation": "japan",
-     "from": 10.3,
-     "to": 10
-    }
-   ],
+   "br": [],
    "loadouts": [
     {
      "id": "usa-a-7d",

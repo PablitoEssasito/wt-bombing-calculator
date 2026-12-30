@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useRef, useState, useSyncExternal
 import { useI18n } from "@/i18n/client";
 import { favoriteAircraft } from "@/lib/local-list";
 import { toast } from "@/lib/toast";
-import { favoritesTouched, unseenChanges, type RecentChange } from "@/lib/whats-new";
+import { favoritesTouched, newerThanSeen, unseenChanges, type RecentChange } from "@/lib/whats-new";
 
 /**
  * "What's new since you were last here": a dot on the Changelog link while
@@ -51,7 +51,7 @@ export function ChangelogDot({ latestKey }: { latestKey: string | null }) {
     subscribe,
     () => {
       const seen = load(SEEN_KEY);
-      return latestKey !== null && seen !== null && seen !== latestKey;
+      return latestKey !== null && seen !== null && newerThanSeen(latestKey, seen);
     },
     () => false,
   );

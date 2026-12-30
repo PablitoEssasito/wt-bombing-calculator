@@ -15,24 +15,55 @@ export type UnitCost = Partial<Record<`economicRank${string}`, number>> & {
   country?: string;
   /** `air` for an aircraft; helicopters, tanks and ships have their own. */
   unitMoveType?: string;
+  /** The modifications whose weapons raise the BR, each by how many steps — see `brModsOf`. */
+  brMods?: BrMods;
 };
+
+/** `off`: the game leaves it disabled until the player asks for it. */
+type BrMods = Record<string, { steps: number; off?: true }>;
 
 /** The game stores a battle rating as an economic rank: 0 is 1.0, and each step is a third. */
 export const rankToBr = (rank: number) => Math.round((rank / 3 + 1) * 10) / 10;
+
+/**
+ * The modifications that raise an aircraft's battle rating (`addMrank` in
+ * `wpcost.blkx`) — the F/A-18E's AIM-9X-2 by two steps, its AIM-120D by one.
+ */
+export function brModsOf(
+  modifications:
+    | Record<string, { addMrank?: number; isEnabledByDefaultForAddMrank?: boolean; [field: string]: unknown }>
+    | undefined,
+): BrMods | undefined {
+  const mods = Object.entries(modifications ?? {}).flatMap(([name, mod]) =>
+    mod?.addMrank
+      ? [[name, { steps: mod.addMrank, ...(mod.isEnabledByDefaultForAddMrank === false ? { off: true as const } : {}) }] as const]
+      : [],
+  );
+  return mods.length > 0 ? Object.fromEntries(mods) : undefined;
+}
+
+/**
+ * How far an aircraft's modifications raise its battle rating as the game sets
+ * it up by default: by the furthest-reaching one, not their sum.
+ */
+export const defaultBrSteps = (cost: UnitCost | undefined): number =>
+  Math.max(0, ...Object.values(cost?.brMods ?? {}).map((mod) => (mod.off ? 0 : mod.steps)));
 
 const AIR = ["Arcade", "Historical", "Simulation"] as const;
 const GROUND = ["TankArcade", "TankHistorical", "TankSimulation"] as const;
 
 /**
  * An aircraft's battle rating in every mode, AB/RB/SB for air and for ground
- * battles. A missing rank means the aircraft can't be flown in that mode: the
+ * battles — the one it has by default, with the weapons that raise it. What a
+ * loadout without them is flown at is `brOf` (src/domain/loadout.ts). A missing rank means the aircraft can't be flown in that mode: the
  * wiki shows "—" there. Most aircraft have no ground ranks at all.
  */
 export function battleRatingsOf(cost: UnitCost): BattleRatings {
+  const steps = defaultBrSteps(cost);
   const of = (modes: readonly string[]) =>
     modes.map((mode) => {
       const rank = cost[`economicRank${mode}`];
-      return rank === undefined ? null : rankToBr(rank);
+      return rank === undefined ? null : rankToBr(rank + steps);
     }) as BattleRatings["air"];
   return { air: of(AIR), ground: of(GROUND) };
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   battleRatingsOf,
+  brModsOf,
   boosterValuesOf,
   economyOf,
   rankToBr,
@@ -85,5 +86,41 @@ describe("battleRatingsOf", () => {
       economicRankTankSimulation: 26,
     });
     expect(ratings).toEqual({ air: [10.7, 10.3, 10.7], ground: [null, 9.7, 9.7] });
+  });
+
+  it("counts the weapons that raise the BR, all of which the game enables by default (F/A-18E)", () => {
+    const ratings = battleRatingsOf({
+      economicRankArcade: 41,
+      economicRankHistorical: 41,
+      economicRankSimulation: 41,
+      economicRankTankHistorical: 38,
+      brMods: { us_aim_120c: { steps: 1 }, us_aim_9x_block_2: { steps: 2 } },
+    });
+    expect(ratings).toEqual({ air: [15.3, 15.3, 15.3], ground: [null, 14.3, null] });
+  });
+
+  it("leaves out one the game keeps off until the player asks for it (the MiG-21 Bison's R-77)", () => {
+    const ratings = battleRatingsOf({
+      economicRankHistorical: 34,
+      brMods: { mig_21_bison_r_77e: { steps: 3, off: true } },
+    });
+    expect(ratings.air[1]).toBe(12.3);
+  });
+});
+
+describe("brModsOf", () => {
+  it("keeps only the modifications that raise the BR, by how many steps", () => {
+    expect(
+      brModsOf({
+        us_aim_9m: { tier: 1 },
+        us_aim_9x_block_2: { tier: 4, addMrank: 2 },
+        mig_21_bison_r_77e: { addMrank: 3, isEnabledByDefaultForAddMrank: false },
+      }),
+    ).toEqual({ us_aim_9x_block_2: { steps: 2 }, mig_21_bison_r_77e: { steps: 3, off: true } });
+  });
+
+  it("is absent where none does", () => {
+    expect(brModsOf({ us_aim_9m: { tier: 1 } })).toBeUndefined();
+    expect(brModsOf(undefined)).toBeUndefined();
   });
 });
