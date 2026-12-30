@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-30",
+  "gameVersion": "2.63.0.53",
+  "aircraft": {
+   "added": [],
+   "removed": [],
+   "br": [],
+   "loadouts": []
+  },
+  "bombs": {
+   "added": [
+    {
+     "id": "ld-8",
+     "name": "LD-8 anti-radiation missiles"
+    },
+    {
+     "id": "pl-15",
+     "name": "PL-15 air-to-air missiles"
+    }
+   ],
+   "removed": [],
+   "changed": []
+  }
+ },
+ {
   "date": "2026-12-18",
   "gameVersion": "2.63.0.22",
   "brCap": {
