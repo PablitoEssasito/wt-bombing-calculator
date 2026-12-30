@@ -54,6 +54,8 @@ export type SlotOption = {
    * where a preset hangs several). Null where the game states none.
    */
   machLimit: number | null;
+  /** The modifications it needs, by the name the price list has them under. */
+  modifications: string[];
 };
 
 /** What one hardpoint will take. */
@@ -196,6 +198,7 @@ export function parseArmament(fm: Blk, presetFiles: Map<string, Blk>): Armament 
       hidden: preset.showInWeaponMenu === false,
       iconType: typeof preset.iconType === "string" ? preset.iconType : null,
       machLimit: machLimitOf(many<Blk>(preset.Weapon)),
+      modifications: many<unknown>(preset.reqModification).map(String),
       // Four of a kind written as four entries is one store carried four times.
       stores: collapseStores(
         many<Blk>(preset.Weapon)

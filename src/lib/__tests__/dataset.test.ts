@@ -3,7 +3,7 @@ import statsData from "../../data/armament-stats.json";
 import { inTab, rewardDamageOf, TABS } from "../../domain/bomb-chart";
 import { NATIONS } from "../../domain/constants";
 import type { BaseLoadout, WeaponStats } from "../../domain/types";
-import { bombsIn, buildFor, carriedWithin, variantOf, violationsOf } from "../../domain/loadout";
+import { bombsIn, brOf, buildFor, carriedWithin, variantOf, violationsOf } from "../../domain/loadout";
 import { splitIntoBases } from "../../domain/fit";
 import { WEAPON_CATEGORIES, WEAPON_TAGS } from "../../domain/weapon-tags";
 import { buildPlan } from "../../domain/schedule";
@@ -31,6 +31,25 @@ import {
  * wrong the same way.
  */
 describe("armamentFor", () => {
+  it("puts the BR down with the missile that raises it (F/A-18E: 15.3 with the AIM-9X-2)", () => {
+    const plane = aircraft.find((a) => a.id === "usa-f-a-18e")!;
+    const armament = armamentFor(plane.id)!;
+    expect(plane.br).toBe(15.3);
+    expect(brOf(new Map([[1, "aim_9x_slot1"]]), armament, plane.br)).toBe(15.3);
+    expect(brOf(new Map([[2, "aim_120d_slot2"]]), armament, plane.br)).toBe(15);
+    expect(brOf(new Map(), armament, plane.br)).toBe(14.7);
+  });
+
+  it("counts into an aircraft's own BR only what one of its weapons raises it by", () => {
+    const off = aircraft.flatMap((plane) => {
+      const armament = armamentFor(plane.id);
+      if (!armament?.brSteps) return [];
+      const steps = armament.hardpoints.flatMap((h) => h.options.map((o) => o.brSteps ?? 0));
+      return Math.max(...steps) === armament.brSteps ? [] : [plane.id];
+    });
+    expect(off).toEqual([]);
+  });
+
   it("returns null for an aircraft the game only offers fixed setups for", () => {
     // The Pe-8 takes one of six whole presets or nothing — there is no pylon
     // to hang a choice from.

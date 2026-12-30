@@ -410,6 +410,8 @@ export const en = {
     releaseUpTo: "up to {mach}",
     releaseLimit: "released at up to {mach}",
     releaseLimitTitle: "Maximum allowed release speed",
+    br: "BR {br}",
+    brTitle: "Battle rating with this loadout",
     estimated: "{stores}: estimated damage to bases — adds nothing to the reward.",
   },
 

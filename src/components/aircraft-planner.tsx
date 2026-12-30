@@ -5,6 +5,8 @@ import { useMemo } from "react";
 import { effectiveBaseHp, reachableBaseHps } from "@/domain/base-hp";
 import { BASE_COUNTS, GAME_MODES, type BaseCount, type BaseHp, type GameMode } from "@/domain/constants";
 import {
+  brOf,
+  brVaries,
   buildFor,
   buildWithMissiles,
   missilesIn,
@@ -173,6 +175,8 @@ export function AircraftPlanner({
   const missiles = armament && creatorBuild ? missilesIn(creatorBuild, armament) : [];
   // Known only where the load maps onto the pylons: the limit is the presets'.
   const releaseLimit = armament && creatorBuild ? releaseLimitOf(creatorBuild, armament) : null;
+  // The BR this load is flown at: lower than the aircraft's own without the weapons that raise it.
+  const br = armament && creatorBuild ? brOf(creatorBuild, armament, plane.br) : plane.br;
 
   // What is shown can't go on the aircraft as it stands: none of its setups
   // carries it, its pylons can't take all of it at once, or it weighs more
@@ -206,7 +210,7 @@ export function AircraftPlanner({
           }}
           options={tiers.map((tier) => ({
             value: String(tier),
-            label: brLabelFor(m, plane.br, tier, tiers),
+            label: brLabelFor(m, br, tier, tiers),
             hint: fill(m.conditions.hpBases, { hp: number(tier) }),
           }))}
         />
@@ -280,6 +284,15 @@ export function AircraftPlanner({
                 {" + "}
                 {missiles.map((missile) => `${missile.count} × ${missile.name}`).join(", ")}
               </span>
+            ) : null}
+            {armament && creatorBuild && brVaries(armament) ? (
+              <>
+                {" "}
+                ·{" "}
+                <span title={m.creator.brTitle} className="nums cursor-help text-ink">
+                  {fill(m.creator.br, { br: br.toFixed(1) })}
+                </span>
+              </>
             ) : null}
             {multiplier !== null ? (
               <>

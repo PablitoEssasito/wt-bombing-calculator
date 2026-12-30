@@ -418,6 +418,8 @@ export const pl: ClientMessages = {
     releaseUpTo: "do {mach}",
     releaseLimit: "zrzut do {mach}",
     releaseLimitTitle: "Maksymalna dozwolona prędkość zrzutu",
+    br: "BR {br}",
+    brTitle: "BR z tym uzbrojeniem",
     estimated: "{stores}: szacowane obrażenia dla baz — nic nie dodają do nagrody.",
   },
 

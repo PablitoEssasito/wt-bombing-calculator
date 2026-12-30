@@ -418,6 +418,8 @@ export const ru: ClientMessages = {
     releaseUpTo: "до {mach}",
     releaseLimit: "сброс до {mach}",
     releaseLimitTitle: "Максимальная допустимая скорость сброса",
+    br: "БР {br}",
+    brTitle: "БР с этим вооружением",
     estimated: "{stores}: оценочный урон по базам — в награду не идёт.",
   },
 

@@ -171,6 +171,11 @@ that structure straight from the [War Thunder datamine](https://github.com/gszab
 and lets you build any combination the game would actually let you fly, priced the same
 way the drop schedule is.
 
+Some weapons raise an aircraft's BR (`addMrank` in `wpcost.blkx`): the F/A-18E is 15.3 with
+an AIM-9X-2 and 14.7 without. The site shows the BR the game sets by default, the highest;
+the planner and the creator show the lowest the loadout on screen can be flown at (`brOf`
+in `src/domain/loadout.ts`).
+
 `scripts/armament/` does the reading: `parse.ts` turns one aircraft's flight model and
 weapon presets into hardpoints, mass limits and ban/require rules; `stores.ts` builds a
 standalone catalogue of every weapon file any aircraft can hang, from a hardpoint or

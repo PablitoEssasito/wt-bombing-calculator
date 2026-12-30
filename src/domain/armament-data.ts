@@ -1,5 +1,8 @@
 import type { Armament, SlotOption, Store, StoreKind } from "./loadout";
 
+/** `m` the release limit in Mach, `br` the steps it raises the BR by. */
+type CompactOption = { n: string; w: number | [number, number][]; i?: string; m?: number; br?: number };
+
 /**
  * The shipped hardpoint data (src/data/armament.json), written short because
  * it is the largest file there.
@@ -23,11 +26,13 @@ export type CompactArmament = {
   units: Record<
     string,
     {
+      /** How many steps the aircraft's default BR counts its weapons for. */
+      br?: number;
       max: number | null;
       left: number | null;
       right: number | null;
       diff: number | null;
-      slots: { i: number; o: { n: string; w: number | [number, number][]; i?: string; m?: number }[] }[];
+      slots: { i: number; o: CompactOption[] }[];
       bans: [number, string, number, string][];
       reqs: [number, string, number, string][];
     }
@@ -63,7 +68,7 @@ export function decodeArmament(
     };
   };
 
-  const optionOf = (option: { n: string; w: number | [number, number][]; i?: string; m?: number }): SlotOption => ({
+  const optionOf = (option: CompactOption): SlotOption => ({
     name: option.n,
     stores:
       typeof option.w === "number"
@@ -71,9 +76,11 @@ export function decodeArmament(
         : option.w.map(([index, count]) => ({ store: storeAt(index), count })),
     iconType: option.i ?? null,
     machLimit: option.m ?? null,
+    ...(option.br ? { brSteps: option.br } : {}),
   });
 
   return {
+    ...(unit.br ? { brSteps: unit.br } : {}),
     maxLoadKg: unit.max,
     perWingKg: unit.left,
     disbalanceKg: unit.diff,

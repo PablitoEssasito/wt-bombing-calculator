@@ -9,6 +9,7 @@ import { gamePlans } from "../../src/domain/game-plans";
 import type { Aircraft, Bomb, LoadoutItem, LoadoutOption, Schedule } from "../../src/domain/types";
 import { carriedWithin, variantOf } from "../../src/domain/loadout";
 import { shortfallOf } from "../../src/domain/schedule";
+import { defaultBrSteps } from "../battle-ratings/parse";
 import { downloadIcons } from "../bomb-icons/fetch";
 import { datamineFile } from "../shared/datamine";
 import { loadWpcost } from "../shared/wpcost";
@@ -546,6 +547,8 @@ async function writePayload(byUnit: Record<string, Armament>) {
     ),
   );
 
+  const wpcost = await loadWpcost(true);
+
   const files: string[] = [];
   const indexOf = new Map<string, number>();
   const intern = (file: string) => {
@@ -630,7 +633,13 @@ async function writePayload(byUnit: Record<string, Armament>) {
       (r) => resolves(r.slot, r.preset) && resolves(r.otherSlot, r.otherPreset),
     );
 
+    const cost = wpcost.units[unitId];
+    const brSteps = defaultBrSteps(cost);
+    const brStepsOf = (modifications: string[]) =>
+      Math.max(0, ...modifications.map((name) => cost?.brMods?.[name]?.steps ?? 0));
+
     units[unitId] = {
+      ...(brSteps > 0 ? { br: brSteps } : {}),
       max: armament.maxLoadKg,
       left: armament.maxLeftKg,
       right: armament.maxRightKg,
@@ -653,6 +662,7 @@ async function writePayload(byUnit: Record<string, Armament>) {
               // in scripts/armament/parse.ts for why this outranks a store's own.
               ...(option.iconType ? { i: option.iconType } : {}),
               ...(option.machLimit !== null ? { m: option.machLimit } : {}),
+              ...(brStepsOf(option.modifications) > 0 ? { br: brStepsOf(option.modifications) } : {}),
             };
           }),
       })),

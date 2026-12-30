@@ -66,6 +66,8 @@ export type SlotOption = {
   iconType: string | null;
   /** The fastest its bombs or rockets may be released at, in Mach; null where the game states none. */
   machLimit: number | null;
+  /** How many steps hanging it raises the aircraft's battle rating by; absent for most. */
+  brSteps?: number;
 };
 
 export type Hardpoint = {
@@ -91,6 +93,8 @@ export type Dependency = {
 };
 
 export type Armament = {
+  /** How many of those steps the aircraft's own BR already counts, as the game sets it up by default. */
+  brSteps?: number;
   maxLoadKg: number | null;
   /** Stated by the game but not enforced here — see `violationsOf`. */
   perWingKg: number | null;
@@ -133,6 +137,28 @@ export function massOf(build: Build, armament: Armament): number {
   }
   return kg;
 }
+
+/**
+ * The lowest battle rating a build can be flown at, from `br`, the aircraft's own.
+ *
+ * The game raises it by the furthest-reaching weapon hung, not by their sum,
+ * and lets the player leave those weapons off for the lower one — so the
+ * F/A-18E is 15.3 with an AIM-9X-2, 15.0 with an AIM-120D at most and 14.7
+ * with neither.
+ */
+export function brOf(build: Build, armament: Armament, br: number): number {
+  const hung = Math.max(0, ...[...build].map(([slot, name]) => optionAt(armament, slot, name)?.brSteps ?? 0));
+  return brAfter(br, hung - (armament.brSteps ?? 0));
+}
+
+/** A battle rating so many steps away — .0, .3 and .7 are a third apart. */
+function brAfter(br: number, steps: number): number {
+  return Math.round(((Math.round((br - 1) * 3) + steps) / 3 + 1) * 10) / 10;
+}
+
+/** Whether what this aircraft hangs moves its battle rating at all. */
+export const brVaries = (armament: Armament) =>
+  armament.hardpoints.some((hardpoint) => hardpoint.options.some((option) => option.brSteps));
 
 /**
  * Whether two choices can be carried together.

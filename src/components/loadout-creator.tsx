@@ -43,6 +43,8 @@ import {
   applyDrop,
   blockedIn,
   bombsIn,
+  brOf,
+  brVaries,
   massOf,
   massOfOption,
   optionAt,
@@ -261,6 +263,7 @@ export function LoadoutCreator({
 
   const massKg = massOf(build, armament);
   const releaseLimit = releaseLimitOf(build, armament);
+  const br = brOf(build, armament, plane.br);
   // As the game's tooltip writes it: one decimal, "M".
   const mach = (value: number) => `${number(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M`;
   const overweight = armament.maxLoadKg !== null && massKg > armament.maxLoadKg;
@@ -326,7 +329,10 @@ export function LoadoutCreator({
                         label={labelForOption(option, w)}
                         detail={
                           fill(m.creator.massDetail, { mass: formatMass(massOfOption(option), unit, w) }) +
-                          (option.machLimit !== null ? ` · ${fill(m.creator.releaseUpTo, { mach: mach(option.machLimit) })}` : "")
+                          (option.machLimit !== null ? ` · ${fill(m.creator.releaseUpTo, { mach: mach(option.machLimit) })}` : "") +
+                          (option.brSteps
+                            ? ` · ${fill(m.creator.br, { br: brOf(new Map([[editing, option.name]]), armament, plane.br).toFixed(1) })}`
+                            : "")
                         }
                         glyph={<StoreGlyph option={option} size={18} />}
                         selected={build.get(editing) === option.name}
@@ -366,7 +372,7 @@ export function LoadoutCreator({
             onChange={(v) => withViewTransition(() => setHp(Number(v)))}
             options={tiers.map((tier) => ({
               value: String(tier),
-              label: brLabelFor(m, plane.br, tier, tiers),
+              label: brLabelFor(m, br, tier, tiers),
               hint: fill(m.conditions.hpBases, { hp: number(tier) }),
             }))}
           />
@@ -642,6 +648,15 @@ export function LoadoutCreator({
               <>
                 {" "}
                 · <ItemList items={items} />
+              </>
+            ) : null}
+            {brVaries(armament) ? (
+              <>
+                {" "}
+                ·{" "}
+                <span title={m.creator.brTitle} className="nums cursor-help text-ink">
+                  {fill(m.creator.br, { br: br.toFixed(1) })}
+                </span>
               </>
             ) : null}
             {releaseLimit !== null ? (

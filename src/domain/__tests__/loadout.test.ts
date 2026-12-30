@@ -3,6 +3,7 @@ import {
   applyDrop,
   blockedIn,
   bombsIn,
+  brOf,
   buildFor,
   equivalentOption,
   massOf,
@@ -410,5 +411,37 @@ describe("variantOf", () => {
   it("refuses the same name at another damage or kind", () => {
     expect(variantOf(bomb("INC", 12943, "Mk 77 mod 0"), bomb("INC", 10860, "Mk 77 mod 2", "Mk 77"))).toBe(false);
     expect(variantOf(bomb("GP", 10860, "Mk 77 mod 4"), bomb("INC", 10860, "Mk 77 mod 2", "Mk 77"))).toBe(false);
+  });
+});
+
+describe("brOf", () => {
+  // The F/A-18E: 14.7 bare, 15.3 with everything the game enables by default.
+  const hornet: Armament = {
+    ...armament,
+    brSteps: 2,
+    hardpoints: [
+      { index: 1, options: [option({ name: "aim-9m" }), option({ name: "aim-9x", brSteps: 2 })] },
+      { index: 2, options: [option({ name: "aim-120b" }), option({ name: "aim-120c", brSteps: 1 })] },
+    ],
+  };
+
+  it("is the aircraft's own with the weapon that raises it furthest", () => {
+    expect(brOf(new Map([[1, "aim-9x"], [2, "aim-120c"]]), hornet, 15.3)).toBe(15.3);
+  });
+
+  it("drops to what the weapons left on call for", () => {
+    expect(brOf(new Map([[1, "aim-9m"], [2, "aim-120c"]]), hornet, 15.3)).toBe(15);
+    expect(brOf(new Map([[1, "aim-9m"], [2, "aim-120b"]]), hornet, 15.3)).toBe(14.7);
+    expect(brOf(new Map(), hornet, 15.3)).toBe(14.7);
+  });
+
+  it("rises above the aircraft's own for a weapon the game keeps off by default", () => {
+    const bison: Armament = { ...armament, hardpoints: [{ index: 1, options: [option({ name: "r77", brSteps: 3 })] }] };
+    expect(brOf(new Map([[1, "r77"]]), bison, 12.3)).toBe(13.3);
+    expect(brOf(new Map(), bison, 12.3)).toBe(12.3);
+  });
+
+  it("stays put on an aircraft no weapon raises", () => {
+    expect(brOf(new Map([[1, "500lb"]]), armament, 4.7)).toBe(4.7);
   });
 });
