@@ -66,6 +66,8 @@ adding another, and an import within a patch that already has an entry folds int
 opens (or refreshes) one pull request when the game or the sheet changed anything; its
 header lists the one-time setup. With the repo variable `AUTO_MERGE_DATA_IMPORTS=true` it
 also merges and deploys, but only when lint, tests and build pass on the new data. The
+game's files come from one sparse checkout of the datamine (`scripts/shared/datamine.ts`,
+kept in `.cache/datamine`), not a request per file, which GitHub rate-limits. The
 Sheets API key lives in the `data-import` environment, which only `main` can use.
 
 ### Configuration

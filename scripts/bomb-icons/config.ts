@@ -12,7 +12,6 @@ const BRANCH = "master";
 export const OUT_ICONS_DIR = path.join(process.cwd(), "public", "bombs", "icons");
 
 export const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`;
-export const API_BASE = `https://api.github.com/repos/${REPO}/contents`;
 
 /**
  * Where the game's per-weapon definitions live, one .blkx file per weapon.

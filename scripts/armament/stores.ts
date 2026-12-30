@@ -4,13 +4,12 @@ import path from "node:path";
 import { buildModel, readCurve, zoneDamage, type BaseDamageModel } from "../../src/domain/base-damage";
 import type { Bomb, WeaponStats } from "../../src/domain/types";
 import { normalizeBombName, slugifyBomb } from "../etl/aliases";
-import { fetchFile } from "../shared/fetch-file";
+import { datamineFile } from "../shared/datamine";
 import { loadWpcost, WEAPON_PREFIXES, type Wpcost, type WpcostWeapon } from "../shared/wpcost";
 import { mostCommon, sheetView } from "./reconcile";
 import { armourPiercingOf, dragOf, explosivesOf, guidanceOf, payloadOf, statsOf, tntOf, type Category, type Explosives } from "./stats";
 
-const RAW =
-  "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/aces.vromfs.bin_u/gamedata";
+const GAMEDATA = "aces.vromfs.bin_u/gamedata";
 
 const ARMAMENT_DIR = path.join(process.cwd(), ".cache", "armament");
 const UNITS_DIR = path.join(ARMAMENT_DIR, "raw");
@@ -100,8 +99,7 @@ export type Store = {
 const many = <T,>(value: unknown): T[] =>
   value === undefined || value === null ? [] : ((Array.isArray(value) ? value : [value]) as T[]);
 
-const LANG_CSV =
-  "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/lang.vromfs.bin_u/lang/units_weaponry.csv";
+const LANG_CSV = "lang.vromfs.bin_u/lang/units_weaponry.csv";
 const LANG_CACHE = path.join(ARMAMENT_DIR, "units_weaponry.csv");
 
 /**
@@ -118,8 +116,8 @@ async function weaponNames(
   if (useCache && existsSync(LANG_CACHE)) {
     csv = await readFile(LANG_CACHE, "utf8");
   } else {
-    const file = await fetchFile(LANG_CSV);
-    if (!file) throw new Error("weapon names: HTTP 404");
+    const file = await datamineFile(LANG_CSV);
+    if (!file) throw new Error(`${LANG_CSV}: not in the datamine`);
     csv = file.toString("utf8");
     await writeFile(LANG_CACHE, csv, "utf8");
   }
@@ -639,8 +637,8 @@ export type Round = {
 async function loadDamageModelFile(name: string, useCache: boolean): Promise<Record<string, unknown>> {
   const cachePath = path.join(DAMAGE_MODEL_DIR, `${name}.json`);
   if (useCache && existsSync(cachePath)) return JSON.parse(await readFile(cachePath, "utf8"));
-  const file = await fetchFile(`${RAW}/damage_model/${name}.blkx`);
-  if (!file) throw new Error(`damage_model/${name}: HTTP 404`);
+  const file = await datamineFile(`${GAMEDATA}/damage_model/${name}.blkx`);
+  if (!file) throw new Error(`damage_model/${name}: not in the datamine`);
   const body = JSON.parse(file.toString("utf8")) as Record<string, unknown>;
   await mkdir(DAMAGE_MODEL_DIR, { recursive: true });
   await writeFile(cachePath, JSON.stringify(body), "utf8");
@@ -725,15 +723,15 @@ async function main() {
       bodies.set(file, JSON.parse(await readFile(cachePath, "utf8")) as Record<string, unknown>);
       return;
     }
-    const url = `${RAW}/${storePath(reference)}`;
-    const fetched = await fetchFile(url);
-    if (!fetched) return void missing.push(`${url} (HTTP 404)`);
+    const at = `${GAMEDATA}/${storePath(reference)}`;
+    const fetched = await datamineFile(at);
+    if (!fetched) return void missing.push(`${at} (not in the datamine)`);
     try {
       const body = JSON.parse(fetched.toString("utf8")) as Record<string, unknown>;
       await writeFile(cachePath, JSON.stringify(body), "utf8");
       bodies.set(file, body);
     } catch {
-      missing.push(`${url} (not JSON)`);
+      missing.push(`${at} (not JSON)`);
     }
   }
 
@@ -760,7 +758,7 @@ async function main() {
   // A store left unread drops out of the catalogue, and every sheet plan
   // hanging it with it — which surfaced only as a failing test three steps on.
   if (missing.length > 0) {
-    throw new Error(`${missing.length} store file(s) could not be fetched:\n  ${missing.join("\n  ")}`);
+    throw new Error(`${missing.length} store file(s) could not be read:\n  ${missing.join("\n  ")}`);
   }
 
   const names = await weaponNames(useCache);

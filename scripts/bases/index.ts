@@ -4,7 +4,7 @@ import path from "node:path";
 import { bombsNeeded } from "../../src/domain/base-hp";
 import { BASE_BLEED, BASE_HP_BRACKETS, BASE_HP_TIERS, THREE_BASE_HP } from "../../src/domain/constants";
 import type { Bomb } from "../../src/domain/types";
-import { fetchFile } from "../shared/fetch-file";
+import { datamineFile } from "../shared/datamine";
 import { fireOf, hpBands, levelOfBr, type HpBand } from "./parse";
 
 /**
@@ -24,7 +24,7 @@ import { fireOf, hpBands, levelOfBr, type HpBand } from "./parse";
  *
  *   npm run bases [-- --cache]
  */
-const RAW = "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/mis.vromfs.bin_u/gamedata/missions/templates";
+const TEMPLATES_DIR = "mis.vromfs.bin_u/gamedata/missions/templates";
 const TEMPLATES = {
   four: "enduring_confrontation/bdt_bases_destroy_template.blkx",
   three: "destroy_bomb_areas_template.blkx",
@@ -38,8 +38,8 @@ const useCache = process.argv.includes("--cache");
 async function loadTemplate(file: string): Promise<Record<string, unknown>> {
   const cached = path.join(CACHE_DIR, path.basename(file).replace(/\.blkx$/, ".json"));
   if (useCache && existsSync(cached)) return JSON.parse(await readFile(cached, "utf8"));
-  const template = await fetchFile(`${RAW}/${file}`);
-  if (!template) throw new Error(`${file}: HTTP 404`);
+  const template = await datamineFile(`${TEMPLATES_DIR}/${file}`);
+  if (!template) throw new Error(`${file}: not in the datamine`);
   const body = JSON.parse(template.toString("utf8")) as Record<string, unknown>;
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(cached, JSON.stringify(body), "utf8");

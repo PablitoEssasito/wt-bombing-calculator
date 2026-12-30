@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ChangelogEntry, Meta } from "../../src/domain/types";
+import { datamineFile } from "../shared/datamine";
 import { fetchFile } from "../shared/fetch-file";
 import { diffData, mergeEntries, type DataSnapshot } from "./diff";
 
@@ -22,7 +23,6 @@ import { diffData, mergeEntries, type DataSnapshot } from "./diff";
  * of release. `--game-version <v>` sets the patch by hand, for an offline run.
  */
 const DATAMINE = "gszabi99/War-Thunder-Datamine";
-const VERSION_URL = `https://raw.githubusercontent.com/${DATAMINE}/master/version`;
 const VERSION_COMMITS_URL = `https://api.github.com/repos/${DATAMINE}/commits?path=version&per_page=100`;
 const DATA = path.join(process.cwd(), "src", "data");
 const OUT = path.join(DATA, "changelog.json");
@@ -52,7 +52,7 @@ async function releaseDate(version: string): Promise<string | null> {
 async function gameVersion(): Promise<string | null> {
   if (versionFlag >= 0) return process.argv[versionFlag + 1];
   try {
-    const file = await fetchFile(VERSION_URL);
+    const file = await datamineFile("version");
     return file ? file.toString("utf8").trim() : null;
   } catch {
     return null;

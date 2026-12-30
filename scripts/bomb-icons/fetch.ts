@@ -3,25 +3,19 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { dragOf } from "../armament/stats";
+import { datamineFile, datamineList } from "../shared/datamine";
 import { fetchFile } from "../shared/fetch-file";
-import { API_BASE, ICON_DIR, OUT_ICONS_DIR, RAW_BASE, WEAPON_DIRS, WEAPONS_PATH } from "./config";
+import { ICON_DIR, OUT_ICONS_DIR, RAW_BASE, WEAPON_DIRS, WEAPONS_PATH } from "./config";
 import type { WeaponDef } from "./match";
 
 const CACHE_DIR = path.join(process.cwd(), ".cache", "weapon-defs");
 
 async function listDir(dir: string): Promise<string[]> {
-  // Anonymous calls share a small hourly limit, which CI runners often hit.
-  const token = process.env.GITHUB_TOKEN;
-  const listing = await fetchFile(`${API_BASE}/${WEAPONS_PATH}/${dir}`, {
-    headers: token ? { authorization: `Bearer ${token}` } : {},
-  });
-  if (!listing) throw new Error(`Listing ${dir}: HTTP 404`);
-  const entries = JSON.parse(listing.toString("utf8")) as { name: string }[];
-  return entries.map((e) => `${dir}/${e.name}`);
+  return (await datamineList(`${WEAPONS_PATH}/${dir}`)).map((name) => `${dir}/${name}`);
 }
 
-async function fetchRaw(relativePath: string): Promise<string | null> {
-  const file = await fetchFile(`${RAW_BASE}/${WEAPONS_PATH}/${relativePath}`);
+async function readDef(relativePath: string): Promise<string | null> {
+  const file = await datamineFile(`${WEAPONS_PATH}/${relativePath}`);
   return file ? file.toString("utf8") : null;
 }
 
@@ -68,13 +62,7 @@ function trimmed(text: string): Json | null {
   return { iconType: json.iconType, ...(key ? { [key]: kept } : {}) };
 }
 
-/**
- * Fetches every bomb, mine and (named) rocket definition from the datamine.
- *
- * Concurrency is capped well below GitHub's abuse-detection thresholds — this
- * pulls on the order of 500 small files, not thousands, so there is no need to
- * push it.
- */
+/** Reads every bomb, mine and (named) rocket definition in the datamine. */
 export async function fetchWeaponDefs(useCache: boolean): Promise<WeaponDef[]> {
   const cachePath = path.join(CACHE_DIR, "files.json");
   const defsOf = (files: { path: string; json: Json }[]) => files.map((file) => defOf(file.path, file.json));
@@ -94,7 +82,7 @@ export async function fetchWeaponDefs(useCache: boolean): Promise<WeaponDef[]> {
     while (queue.length > 0) {
       const relativePath = queue.shift();
       if (!relativePath) break;
-      const text = await fetchRaw(relativePath);
+      const text = await readDef(relativePath);
       if (!text) continue;
       const json = trimmed(text);
       if (json) files.push({ path: relativePath, json });

@@ -10,7 +10,7 @@ import type { Aircraft, Bomb, LoadoutItem, LoadoutOption, Schedule } from "../..
 import { carriedWithin, variantOf } from "../../src/domain/loadout";
 import { shortfallOf } from "../../src/domain/schedule";
 import { downloadIcons } from "../bomb-icons/fetch";
-import { fetchFile } from "../shared/fetch-file";
+import { datamineFile } from "../shared/datamine";
 import { loadWpcost } from "../shared/wpcost";
 import { parseArmament, presetPath, type Armament } from "./parse";
 import { rebindPlans } from "./rebind";
@@ -18,8 +18,7 @@ import { nationOfCountry, reconcile, sheetView } from "./reconcile";
 import type { Category } from "./stats";
 import { isPhysicalCount, type Round } from "./stores";
 
-const RAW =
-  "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/aces.vromfs.bin_u/gamedata";
+const GAMEDATA = "aces.vromfs.bin_u/gamedata";
 
 const DATA_DIR = path.join(process.cwd(), "src", "data");
 /** Shipped: the one field the app reads at runtime. */
@@ -75,7 +74,7 @@ const useCache = process.argv.includes("--cache");
 type UnitFiles = { fm: Record<string, unknown>; presets: Record<string, Record<string, unknown>> };
 
 async function getJson(relativePath: string): Promise<Record<string, unknown> | null> {
-  const file = await fetchFile(`${RAW}/${relativePath}`);
+  const file = await datamineFile(`${GAMEDATA}/${relativePath}`);
   if (!file) return null;
   try {
     return JSON.parse(file.toString("utf8")) as Record<string, unknown>;
@@ -106,7 +105,7 @@ async function loadUnit(unitId: string): Promise<UnitFiles | null> {
       const file = presetPath(entry.blk);
       const body = await getJson(file);
       // A preset left unread would drop that loadout from the aircraft unnoticed.
-      if (!body) throw new Error(`${unitId}: preset ${entry.name} could not be fetched: ${RAW}/${file}`);
+      if (!body) throw new Error(`${unitId}: preset ${entry.name} is not in the datamine: ${GAMEDATA}/${file}`);
       presets[String(entry.name)] = body;
     }),
   );

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { UnitCost } from "../battle-ratings/parse";
-import { fetchFile } from "./fetch-file";
+import { datamineFile } from "./datamine";
 
 /**
  * The game's own price list, `char.vromfs.bin_u/config/wpcost.blkx`, cut down to
@@ -14,9 +14,6 @@ import { fetchFile } from "./fetch-file";
  * priced the same on every aircraft that hangs it, so each one is kept once,
  * with the aircraft that carry it.
  */
-export const DATAMINE_CONFIG =
-  "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/char.vromfs.bin_u/config";
-
 const CACHE = path.join(process.cwd(), ".cache", "wpcost-slim.json");
 /** Bumped whenever the cached shape changes, so a stale cache is pulled again. */
 const VERSION = 7;
@@ -82,8 +79,8 @@ export const WEAPON_PREFIXES = ["bombguns", "rocketguns", "containers", "torpedo
 const isStore = (key: string) => WEAPON_PREFIXES.some((prefix) => key.startsWith(`${prefix}_`));
 
 export async function fetchConfig(file: string): Promise<Record<string, unknown>> {
-  const config = await fetchFile(`${DATAMINE_CONFIG}/${file}`);
-  if (!config) throw new Error(`${file}: HTTP 404`);
+  const config = await datamineFile(`char.vromfs.bin_u/config/${file}`);
+  if (!config) throw new Error(`${file}: not in the datamine`);
   return JSON.parse(config.toString("utf8")) as Record<string, unknown>;
 }
 
